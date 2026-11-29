@@ -36,17 +36,23 @@ def main():
         if counts != [48, 207, 53]:
             raise SystemExit(f"Contagens inesperadas: {counts}")
         files = [p for p in source.rglob("*") if p.is_file()]
+        # As orientações atualizadas no GitHub prevalecem; preservar as cópias do ZIP.
+        authoritative = {"AGENTS.md", "docs/ROTEIRO-CANONICO.md"}
+        planned = []
         for p in files:
             rel = p.relative_to(source)
             dest = ROOT / rel
-            if dest.exists() and (not dest.is_file() or digest(dest) != digest(p)) and str(rel) != "AGENTS.md":
-                raise SystemExit(f"Conflito: {rel}. Nenhum arquivo foi copiado.")
-        for p in files:
-            dest = ROOT / p.relative_to(source)
+            if str(rel) in authoritative and dest.is_file() and digest(dest) != digest(p):
+                dest = ROOT / "historico" / "documentos-originais" / rel
+            if dest.exists() and (not dest.is_file() or digest(dest) != digest(p)):
+                raise SystemExit(f"Conflito: {dest.relative_to(ROOT)}. Nenhum arquivo foi copiado.")
+            planned.append((p, dest))
+        for p, dest in planned:
             dest.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(p, dest)
-        for p in files:
-            if digest(p) != digest(ROOT / p.relative_to(source)):
+            if not dest.exists():
+                shutil.copy2(p, dest)
+        for p, dest in planned:
+            if digest(p) != digest(dest):
                 raise SystemExit(f"Falha na conferência: {p.name}")
         print(f"Importados e conferidos {len(files)} arquivos; 48 imagens da base, 207 históricas e 53 versões.")
         print("Execute python tools/verificar.py, revise git status, atualize MIGRACAO.md e faça commit/push.")
