@@ -1,8 +1,8 @@
 # Eldoria — migração para Codex
 
-**Estado: importação do acervo pendente.** Este arquivo não representa a transferência das imagens ou do leitor.
+**Estado: acervo importado e validado.**
 
-O pacote Eldoria-Codex-Historico.zip, entregue no ChatGPT, deve ser extraído e o conteúdo interno de Eldoria-Codex/ importado para a raiz deste repositório. Inclui leitor V40, 48 imagens da base, catálogo, 207 imagens históricas distintas, 53 versões e variantes recuperadas, documentação e testes estáticos. Não executar auditoria com acervo incompleto.
+O pacote `Eldoria-Codex-Historico.zip` foi reconstruído de 15 partes com `tools/juntar_partes.py`. O SHA-256 conferido foi `a6487b7cc0aeca316934adfd2da0fe0940dd66a4371d660c183831f399a5f8e3`. `tools/importar_acervo.py` conferiu 320 arquivos. Foram validadas 48 imagens da base V40, 207 imagens históricas distintas e 53 versões e variantes do leitor. `tools/verificar.py` confirmou 11 capítulos e 49 tags de imagem, com todos os recursos locais do leitor presentes.
 
 ## Prioridade editorial
 O autor constatou regressões narrativas em revisões sucessivas. Comparar visualmente todas as pranchas disponíveis; não presumir que a versão mais recente seja melhor. Restaurar, manter ou reordenar as melhores pranchas antes de propor novas gerações. Preservar originais e justificar escolhas.
@@ -18,4 +18,4 @@ Esses eventos devem aparecer nas pranchas e ter relações de causa e consequên
 
 Após importar, ler AGENTS.md e docs/ROTEIRO-CANONICO.md. Apresentar comparação e montagem candidata do prólogo antes de modificar definitivamente o leitor. Não gerar novas imagens até concluir a auditoria. Preservar exercícios, Python, RPG, persistência e funcionamento offline.
 
-**Visibilidade:** o repositório POO é público. O proprietário deve verificar se deseja manter essa visibilidade antes de importar o acervo completo.
+**Visibilidade:** o acervo inédito deve ser enviado somente a um repositório privado.

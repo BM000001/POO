@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Eldoria · Código de um Novo Mundo — V18</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#111410;color:#efede5;font:16px/1.55 system-ui,-apple-system,sans-serif}header{position:sticky;top:0;z-index:10;background:#171b18f5;border-bottom:1px solid #41483b;backdrop-filter:blur(10px);padding:10px 15px} .head,main{max-width:800px;margin:auto} h1,h2,h3{font-family:Georgia,serif;line-height:1.15}h1{font-size:23px;margin:0;color:#e6cb91}h2{font-size:32px;margin:6px 0 20px}h3{font-size:26px;color:#e6cb91}.muted,figcaption,.eyebrow{color:#b8bcb0;font-size:13px}.eyebrow{letter-spacing:.12em;text-transform:uppercase;color:#d8c293}select,button{font:inherit;min-height:44px;border-radius:8px;border:1px solid #555b4c;background:#d8c293;color:#171b18;padding:9px 14px;font-weight:650;cursor:pointer}select{width:100%;background:#252c25;color:#eee;margin:8px 0 4px}button.secondary,button.copy{background:#252c25;color:#e5dec9}main{padding:0 12px 48px}.chapter{scroll-margin-top:125px;margin:30px 0 60px}.chapterhead{padding:22px 8px 0;border-top:1px solid #4a5144}.bridge{font-family:Georgia,serif;font-size:18px;padding:12px 15px;border-left:2px solid #d8c293;background:#20251e}figure{margin:14px 0 26px}img{display:block;width:100%;height:auto;background:#222;cursor:zoom-in}figcaption{padding:6px 2px}details,fieldset{border:1px solid #3c463a;background:#1d231d;border-radius:10px;padding:13px;margin:12px 0}summary{cursor:pointer;font-weight:650}pre{background:#101510;padding:14px;overflow:auto;white-space:pre;font:14px/1.6 ui-monospace,monospace;border-radius:6px;color:#cce5bf}fieldset{min-width:0}legend{padding:0 5px;font-weight:600}label{display:block;padding:10px;border-radius:6px;background:#272f26;margin:6px 0}input{accent-color:#d8c293}textarea{width:100%;min-height:130px;font:15px/1.5 ui-monospace,monospace;background:#101510;color:#eee;border:1px solid #5d6757;border-radius:6px;padding:12px}.score{font-weight:bold;color:#d8c293}.feedback{font-size:14px}.ok{color:#b3d5a5}.bad{color:#efad9d}.next{width:100%;margin-top:15px} .editorial{color:#bbc0b4;font-size:14px}.progress{height:4px;background:#333c30;border-radius:6px}.progress>i{display:block;height:100%;background:#d8c293;width:0}.toprow{display:flex;justify-content:space-between;align-items:center;gap:10px}#progressText{font-size:12px;color:#c8cbbf}dialog{max-width:100%;max-height:100%;width:100%;height:100%;padding:0;border:0;background:#0a0a0a;color:white}dialog img{width:auto;max-width:none;height:auto;min-width:100%;cursor:default}dialog .zoom-area{overflow:auto;height:calc(100% - 56px)}dialog .controls{display:flex;align-items:center;gap:8px;padding:6px 10px}dialog .controls button{min-width:44px}.tag{font-size:12px;color:#d8c293}.notice{padding:14px 8px;font-size:14px;color:#c8cbbf}.intro-title{font:38px/1.15 Georgia,serif;color:#e6cb91;margin:12px 0}.intro{padding:20px 8px}.chapter:first-of-type{margin-top:10px}@media(min-width:650px){main{padding:0 24px 48px}figure{margin:20px 0 36px}}.draft{border:1px dashed #8b8064;border-radius:10px;padding:16px;margin:24px 0;background:#1c211b}.draft h3{font-size:22px}.models{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.models>div{border:1px solid #8b8064;border-radius:8px;padding:12px;background:#252c25}.models hr{border:0;border-top:1px solid #555b4c}.relation{margin:14px 0;padding:14px;border:1px solid #8b8064;border-radius:8px;background:#252c25}.rel-line{display:flex;gap:7px;align-items:center;justify-content:center;margin:14px 0;font-size:clamp(12px,3vw,16px)}.rel-line span{border:1px solid #8b8064;padding:8px;border-radius:5px;text-align:center}.rel-line b{color:#d8c293;white-space:nowrap}.game{scroll-margin-top:160px;margin:35px 0 60px}.game-intro{color:#c1c6b9;padding:0 8px}.game-shell{border:1px solid #59634d;border-radius:16px;overflow:hidden;background:#1b211b}.game-top{display:flex;justify-content:space-between;gap:12px;padding:14px 16px}.game-map{background:#121914;position:relative;overflow:hidden;aspect-ratio:2/1;min-height:160px}.game-map svg{display:block;width:100%;height:100%;object-fit:cover}.game-stats{display:grid;grid-template-columns:1.25fr .65fr 1fr;gap:8px;padding:12px;background:#232b22;border-bottom:1px solid #43513f}.game-stats>div{min-width:0;border:1px solid #43513f;border-radius:8px;padding:9px;background:#171d17}.game-stats small{display:block;font-size:11px;color:#b8bcb0}.game-stats strong{display:block;font-size:15px;overflow-wrap:anywhere}.g-bar{height:6px;background:#414638;margin-top:6px;border-radius:4px;overflow:hidden}.g-bar i{height:100%;display:block;background:#99b68c;transition:width .25s}.game-stage,.game-bottom{padding:16px}.game-stage h3{margin:8px 0;font-size:28px}.game-stage p{margin:9px 0 15px}.game-step{color:#d8c293;font-size:12px;letter-spacing:.10em;text-transform:uppercase}.game-detail{padding:10px 12px;background:#111710;border-left:3px solid #9aaa81;border-radius:4px;color:#cce5bf;white-space:pre-wrap;font:13px/1.55 ui-monospace,monospace;overflow-wrap:anywhere}.game-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin:14px 0}.game-actions button{min-width:0;white-space:normal}.game-message{min-height:44px;color:#e8d8a9;font-size:14px}.game-bottom{border-top:1px solid #43513f}.game-route{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}.game-node{min-height:42px;display:grid;place-items:center;border:1px solid #465341;border-radius:8px;color:#aeb7a7;font-size:12px;background:#151b15;text-align:center}.game-node.active{border-color:#d8c293;color:#f2dca8;background:#3c372a}.game-node.done{color:#b6d5a6;border-color:#78946a}.game-footer{display:flex;flex-wrap:wrap;gap:8px}.game-footer button{flex:1}.game #g-log{padding-left:20px;font-size:14px}.game-jump{font-size:13px;min-height:36px;padding:6px 10px;white-space:nowrap}.game-header-right{display:flex;gap:8px;align-items:center}.game input{background:#101510;color:#eee;border:1px solid #5d6757;border-radius:6px;padding:10px;max-width:100%;font:inherit}.game button:disabled{opacity:.5;cursor:not-allowed}@media(max-width:400px){.game-stats{padding:8px;gap:5px}.game-stats>div{padding:7px}.game-stage,.game-bottom{padding:12px}.game-header-right{gap:4px}.game-jump{font-size:12px;padding:5px 8px}#progressText{font-size:10px}}
+
+.visual-note{border:1px solid #6d785c;background:#141b16;border-radius:10px;padding:14px;margin:18px 0;color:#eee}.visual-note h4{font:600 20px/1.2 Georgia,serif;color:#e6cb91;margin:9px 0 16px}.visual-note p{font-size:14px;margin:12px 0 0;color:#d2d8cc}.visual-compare{display:grid;grid-template-columns:1fr;gap:12px}.visual-case{border:1px solid #424e3d;border-radius:8px;padding:10px;min-width:0}.visual-case>b{display:block;text-align:center;margin-bottom:12px}.visual-pair,.visual-three{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;text-align:center;align-items:stretch}.visual-three{grid-template-columns:repeat(3,minmax(0,1fr))}.visual-pair>span:not(.visual-node){padding:5px}.visual-node{border:1px solid #7c9570;border-radius:7px;background:#232e24;padding:10px 5px;text-align:center;overflow-wrap:anywhere;font-size:14px}.visual-node code{white-space:normal;overflow-wrap:anywhere}.visual-error{border-color:#b77c6d;background:#32251f}.visual-arrow{text-align:center;color:#d8c293;font-size:14px;padding:8px 0}.visual-node small{color:#d8c293}.visual-flow{max-width:410px;margin:auto}@media(min-width:650px){.visual-compare{grid-template-columns:1fr 1fr}}
+.game-map{border-block:1px solid #68745a;aspect-ratio:2.05/1;background:#15201a}.game-top{background:linear-gradient(110deg,#29372c,#151d17);border-bottom:1px solid #495b48}.game-stats>div{box-shadow:inset 0 1px 0 #ffffff0d}.game-actions button:not(.secondary){background:#d8c293;color:#1b211b;font-weight:700;border-color:#d8c293}.game-node.active{box-shadow:inset 0 0 0 1px #d8c293}.game-node.done{background:#243429}.game-stage h3{color:#eee6d1}.game-detail{border-left-color:#d8c293}.game #g-message{border-top:1px solid #354239;padding-top:9px}.game-route{gap:8px}.game-node{font-variant-numeric:tabular-nums}
+</style></head><body><header><div class="head"><div class="toprow"><h1>Eldoria</h1><div class="game-header-right"><span id="progressText"></span><button class="game-jump" id="game-jump" type="button">Jogar RPG</button></div></div><select aria-label="Ir para capítulo" id="nav"><option value="c0">Prólogo — O barato saiu caro</option><option value="c1">Capítulo 1 — Um herói que não existe</option><option value="c2">Capítulo 2 — Quem sou eu?</option><option value="c3">Capítulo 3 — O primeiro combate</option><option value="c4">Capítulo 4 — Além dos portões</option><option value="c5">Capítulo 5 — A espada de Brom</option><option value="c6">Capítulo 6 — A guilda dos aventureiros</option><option value="c7">Capítulo 7 — Algo está errado</option><option value="c8">Capítulo 8 — O colapso de Eldoria</option><option value="c9">Capítulo 9 — A masmorra esquecida</option><option value="c10">Capítulo 10 — Null</option></select><div class="progress"><i></i></div></div></header><main><div class="intro"><span class="eyebrow">Temporada 01 · Prévia editorial 17</span><h2 class="intro-title">Código de um<br/>Novo Mundo</h2><p>A versão incompleta</p><p class="notice">Temporada completa em roteiro, do prólogo ao capítulo 10. Todos os capítulos possuem material visual, mas a arte narrativa ainda é parcial. Os diagramas complementam as cenas e não substituem pranchas de mangá. As missões ficam ao final de cada capítulo.</p></div><section class="chapter" id="c0"><div class="chapterhead"><span class="eyebrow">Prólogo</span><h2>O barato saiu caro</h2></div><figure><img alt="O mundo sem avatar" aria-label="Ampliar: O mundo sem avatar" decoding="async" height="1536" loading="lazy" role="button" src="../imagens/890ac9e794f220a6b9cec9b7cc9318b3d7f1904805e17420fa64d042f885f8bb.jpg" tabindex="0" width="1024"/><figcaption>01 · O mundo sem avatar</figcaption></figure><figure><img alt="A cota se esgotou" aria-label="Ampliar: A cota se esgotou" decoding="async" height="1536" loading="lazy" role="button" src="../imagens/d75654e44d4a2bb335798a00443e51a3326cb93cd37ec409017017f993471b04.jpg" tabindex="0" width="1024"/><figcaption>02 · A cota se esgotou</figcaption></figure><figure><img alt="A chegada de Lyra" aria-label="Ampliar: A chegada de Lyra" decoding="async" height="1536" loading="lazy" role="button" src="../imagens/b59a74f6f6ab37c3e64bbe6378a82e31c9024a53d09063093c355c895367169f.jpg" tabindex="0" width="1024"/><figcaption>03 · A chegada de Lyra</figcaption></figure><details class="editorial"><summary>Nota editorial da prévia</summary>A representação de Ren antes da criação do avatar ainda varia.</details><button class="next" data-chapter="0">Concluir capítulo e avançar</button></section><section class="chapter" id="c1"><div class="chapterhead"><span class="eyebrow">Capítulo 1</span><h2>Um herói que não existe</h2></div><p class="bridge">Ren acessa o editor de recuperação. Seu corpo ainda é apenas uma representação de diagnóstico.</p><figure><img alt="Variáveis soltas" aria-label="Ampliar: Variáveis soltas" decoding="async" height="1448" loading="lazy" role="button" src="../imagens/9e31bebc58cbe1162f7aa2fd9614e77ab009c1c9d4b6661b0c75f1e5cda8c06c.jpg" tabindex="0" width="1086"/><figcaption>01 · Variáveis soltas</figcaption></figure><figure><img alt="O modelo" aria-label="Ampliar: O modelo" decoding="async" height="1448" loading="lazy" role="button" src="../imagens/ec592ccbf399ff5fae52855459a070f8ea1fcf5393daedf965d46f4d743e9f83.jpg" tabindex="0" width="1086"/><figcaption>02 · O modelo</figcaption></figure><figure><img alt="As primeiras instâncias" aria-label="Ampliar: As primeiras instâncias" decoding="async" height="1448" loading="lazy" role="button" src="../imagens/a20ff0ffe775e1ec3f28b9fa980d9a31b368f0f7b3c120955ca2968066251fc7.jpg" tabindex="0" width="1086"/><figcaption>03 · As primeiras instâncias</figcaption></figure><figure><img alt="O atributo ausente" aria-label="Ampliar: O atributo ausente" decoding="async" height="1448" loading="lazy" role="button" src="../imagens/a0fea5639144923f90d11cf52637e423f6382ec7eb58c6c6ffe631844758a1da.jpg" tabindex="0" width="1086"/><figcaption>04 · O atributo ausente</figcaption></figure><div class="end"><span class="eyebrow">Fim do capítulo 1</span><h3>Missão de revisão</h3><details><summary>Código Python de referência · testado</summary><p>Este código prevalece sobre eventuais erros nas imagens. A exceção tratada no capítulo 1 será estudada em detalhe mais adiante.</p><pre>class Personagem:
+    pass
+
+kael = Personagem()
+darius = Personagem()
+print(kael is darius)
+try:
+    print(kael.vida)
+except AttributeError as erro:
+    print(type(erro).__name__)
+</pre><button class="copy" data-copy="1">Copiar código</button><h4>Saída verificada</h4><pre>False
+AttributeError
+</pre></details><form data-chapter="1" id="quiz1"><fieldset><legend>1. Qual é a função de uma classe?</legend><label><input name="q0" type="radio" value="0"/> Representar um modelo de objetos</label><label><input name="q0" type="radio" value="1"/> Criar uma variável numérica</label><label><input name="q0" type="radio" value="2"/> Executar sempre um laço</label><p class="feedback" hidden="" id="fb1-0"></p></fieldset><fieldset><legend>2. O que faz Personagem()?</legend><label><input name="q1" type="radio" value="0"/> Apaga a classe</label><label><input name="q1" type="radio" value="1"/> Cria uma instância</label><label><input name="q1" type="radio" value="2"/> Retorna o nome da classe</label><p class="feedback" hidden="" id="fb1-1"></p></fieldset><fieldset><legend>3. Qual é a saída de kael is darius após duas chamadas independentes?</legend><label><input name="q2" type="radio" value="0"/> True</label><label><input name="q2" type="radio" value="1"/> False</label><label><input name="q2" type="radio" value="2"/> None</label><p class="feedback" hidden="" id="fb1-2"></p></fieldset><fieldset><legend>4. Por que usar pass em uma classe vazia?</legend><label><input name="q3" type="radio" value="0"/> Para repetir a classe</label><label><input name="q3" type="radio" value="1"/> Para excluir o objeto</label><label><input name="q3" type="radio" value="2"/> Para manter um bloco válido sem ação</label><p class="feedback" hidden="" id="fb1-3"></p></fieldset><fieldset><legend>5. Por que kael.vida falha se ainda não definimos vida?</legend><label><input name="q4" type="radio" value="0"/> AttributeError: atributo ausente</label><label><input name="q4" type="radio" value="1"/> SyntaxError: a classe está vazia</label><label><input name="q4" type="radio" value="2"/> Porque atributos não existem em Python</label><p class="feedback" hidden="" id="fb1-4"></p></fieldset><button type="submit">Corrigir missão</button> <button class="secondary reset" data-chapter="1" type="button">Refazer</button><p aria-live="polite" class="score" id="score1"></p></form><details><summary>Desafio de escrita de código</summary><p>Crie uma classe Monstro vazia e três instâncias distintas.</p><textarea aria-label="Sua solução" id="write1" placeholder="Escreva sua solução…" spellcheck="false"></textarea><details><summary>Ver solução de referência testada</summary><pre>class Monstro:
+    pass
+
+goblin = Monstro()
+dragao = Monstro()
+slime = Monstro()
+assert goblin is not dragao</pre></details><p class="muted">Compare sua resposta com o exemplo. O leitor não executa Python.</p></details></div><details class="editorial"><summary>Nota editorial da prévia</summary>Lyra aparece em sua antiga forma robótica em algumas páginas; o visual definitivo é uma fada humanoide.</details><button class="next" data-chapter="1">Concluir capítulo e avançar</button></section><section class="chapter" id="c2"><div class="chapterhead"><span class="eyebrow">Capítulo 2</span><h2>Quem sou eu?</h2></div><p class="bridge">No portão, o guarda pede um nome. A pedra de identificação não mostra nada: Ren ainda não definiu os atributos de Kael.</p><figure><img alt="Inicialização e self" aria-label="Ampliar: Inicialização e self" decoding="async" height="1295" loading="lazy" role="button" src="../imagens/186f11c84db866173716c4e8966d1bde0dae5d94a120dcc29cf656d025ab1fff.jpg" tabindex="0" width="1215"/><figcaption>01 · Inicialização e self</figcaption></figure><figure><img alt="Atributos de classe e de instância" aria-label="Ampliar: Atributos de classe e de instância" decoding="async" height="839" loading="lazy" role="button" src="../imagens/997096b98ad996820e2735809056a118e2ee19586ee0b810f3c1fa798d3e603a.jpg" tabindex="0" width="1218"/><figcaption>02 · Atributos de classe e de instância</figcaption></figure><figure><img alt="Os portões de Eldoria" aria-label="Ampliar: Os portões de Eldoria" decoding="async" height="311" loading="lazy" role="button" src="../imagens/003163f52f5260390e7a0b9b2bb704de67f2eb894a35e1107b04989835eb34d3.jpg" tabindex="0" width="1215"/><figcaption>03 · Os portões de Eldoria</figcaption></figure><div class="end"><span class="eyebrow">Fim do capítulo 2</span><h3>Missão de revisão</h3><details><summary>Código Python de referência · testado</summary><p>Este código prevalece sobre eventuais erros nas imagens. A exceção tratada no capítulo 1 será estudada em detalhe mais adiante.</p><pre>class Personagem:
+    reino = "Eldoria"
+
+    def __init__(self, nome, vida, forca):
+        self.nome = nome
+        self.vida = vida
+        self.forca = forca
+
+kael = Personagem("Kael", 100, 20)
+darius = Personagem("Darius", 150, 30)
+kael.vida -= 10
+print(kael.vida, darius.vida)
+Personagem.reino = "Valoria"
+kael.reino = "Eldoria"
+print(kael.reino, darius.reino)
+</pre><button class="copy" data-copy="2">Copiar código</button><h4>Saída verificada</h4><pre>90 150
+Eldoria Valoria
+</pre></details><form data-chapter="2" id="quiz2"><fieldset><legend>1. Quando __init__ é chamado normalmente?</legend><label><input name="q0" type="radio" value="0"/> Ao importar qualquer módulo</label><label><input name="q0" type="radio" value="1"/> Durante a inicialização de uma instância</label><label><input name="q0" type="radio" value="2"/> Ao excluir a instância</label><p class="feedback" hidden="" id="fb2-0"></p></fieldset><fieldset><legend>2. O que self representa?</legend><label><input name="q1" type="radio" value="0"/> A instância atual</label><label><input name="q1" type="radio" value="1"/> A classe inteira</label><label><input name="q1" type="radio" value="2"/> Uma variável global</label><p class="feedback" hidden="" id="fb2-1"></p></fieldset><fieldset><legend>3. Em self.nome = nome, o nome à direita é...</legend><label><input name="q2" type="radio" value="0"/> Um atributo de classe</label><label><input name="q2" type="radio" value="1"/> O parâmetro recebido</label><label><input name="q2" type="radio" value="2"/> Um método</label><p class="feedback" hidden="" id="fb2-2"></p></fieldset><fieldset><legend>4. Kael perde 10 HP de 100. Darius tinha 150. Quanto Darius tem?</legend><label><input name="q3" type="radio" value="0"/> 140</label><label><input name="q3" type="radio" value="1"/> 90</label><label><input name="q3" type="radio" value="2"/> 150</label><p class="feedback" hidden="" id="fb2-3"></p></fieldset><fieldset><legend>5. Se reino é definido no corpo da classe, ele é inicialmente...</legend><label><input name="q4" type="radio" value="0"/> Um atributo de classe</label><label><input name="q4" type="radio" value="1"/> Um atributo local de __init__</label><label><input name="q4" type="radio" value="2"/> Um argumento</label><p class="feedback" hidden="" id="fb2-4"></p></fieldset><button type="submit">Corrigir missão</button> <button class="secondary reset" data-chapter="2" type="button">Refazer</button><p aria-live="polite" class="score" id="score2"></p></form><details><summary>Desafio de escrita de código</summary><p>Crie Arma com nome, dano e durabilidade. Crie duas armas e altere apenas a primeira.</p><textarea aria-label="Sua solução" id="write2" placeholder="Escreva sua solução…" spellcheck="false"></textarea><details><summary>Ver solução de referência testada</summary><pre>class Arma:
+    def __init__(self, nome, dano, durabilidade):
+        self.nome = nome
+        self.dano = dano
+        self.durabilidade = durabilidade
+
+espada = Arma("Espada", 30, 100)
+machado = Arma("Machado", 45, 80)
+espada.durabilidade -= 20
+assert machado.durabilidade == 80</pre></details><p class="muted">Compare sua resposta com o exemplo. O leitor não executa Python.</p></details></div><details class="editorial"><summary>Nota editorial da prévia</summary>Falta a prancha original do guarda recusando o registro. O texto de transição acima cobre essa lacuna.</details><button class="next" data-chapter="2">Concluir capítulo e avançar</button></section><section class="chapter" id="c3"><div class="chapterhead"><span class="eyebrow">Capítulo 3</span><h2>O primeiro combate</h2></div><p class="bridge">O mercado entra em pânico quando um javali invade as barracas.</p><figure><img alt="A perseguição" aria-label="Ampliar: A perseguição" decoding="async" height="1448" loading="lazy" role="button" src="../imagens/f4f075563b9bebbc9400d49967b567f0e45d2521ccc3476140948e46dfecb22c.jpg" tabindex="0" width="1086"/><figcaption>01 · A perseguição</figcaption></figure><figure><img alt="O método de ataque" aria-label="Ampliar: O método de ataque" decoding="async" height="1448" loading="lazy" role="button" src="../imagens/cdb9c8de9ab96250a1cf9be59f0f68ff1ef3a498a643a78b68ac6c117cb50300.jpg" tabindex="0" width="1086"/><figcaption>02 · O método de ataque</figcaption></figure><figure><img alt="O primeiro golpe" aria-label="Ampliar: O primeiro golpe" decoding="async" height="1448" loading="lazy" role="button" src="../imagens/8bd949dfb04db479f9e64571670e3800d51ce3e16d3c50e227545e82990b3a12.jpg" tabindex="0" width="1086"/><figcaption>03 · O primeiro golpe</figcaption></figure><figure><img alt="Vida negativa" aria-label="Ampliar: Vida negativa" decoding="async" height="1448" loading="lazy" role="button" src="../imagens/7d84b846740c7ab2547b0f0337bd308cea0b7c20376497db66f23c37fd8efe17.jpg" tabindex="0" width="1086"/><figcaption>04 · Vida negativa</figcaption></figure><figure><img alt="Responsabilidades e retorno" aria-label="Ampliar: Responsabilidades e retorno" decoding="async" height="1310" loading="lazy" role="button" src="../imagens/17f06acfd789212f510d9980e01721e2921a28935b5c531c418dd4eabfb8822f.jpg" tabindex="0" width="1200"/><figcaption>05 · Responsabilidades e retorno</figcaption></figure><p class="bridge">Após corrigir o método, Ren repete o teste: com 5 HP restantes, o javali perde somente 5 pontos. A jovem comerciante se aproxima.</p><figure><img alt="Recompensa e mistério" aria-label="Ampliar: Recompensa e mistério" decoding="async" height="434" loading="lazy" role="button" src="../imagens/dc1645bd01add221e700b9b124ea850a68e3c86b605235393ad376fd5ecd15fe.jpg" tabindex="0" width="1212"/><figcaption>06 · Recompensa e mistério</figcaption></figure><div class="end"><span class="eyebrow">Fim do capítulo 3</span><h3>Missão de revisão</h3><details><summary>Código Python de referência · testado</summary><p>Este código prevalece sobre eventuais erros nas imagens. A exceção tratada no capítulo 1 será estudada em detalhe mais adiante.</p><pre>class Personagem:
+    def __init__(self, nome, vida, forca):
+        self.nome = nome
+        self.vida = vida
+        self.forca = forca
+
+    def atacar(self, alvo):
+        return alvo.receber_dano(self.forca)
+
+class Monstro:
+    def __init__(self, nome, vida):
+        self.nome = nome
+        self.vida = vida
+
+    def receber_dano(self, dano):
+        anterior = self.vida
+        self.vida = max(0, self.vida - dano)
+        return anterior - self.vida
+
+kael = Personagem("Kael", 90, 20)
+javali = Monstro("Javali", 45)
+for _ in range(4):
+    print(kael.atacar(javali), javali.vida)
+</pre><button class="copy" data-copy="3">Copiar código</button><h4>Saída verificada</h4><pre>20 25
+20 5
+5 0
+0 0
+</pre></details><form data-chapter="3" id="quiz3"><fieldset><legend>1. O que um método de instância representa?</legend><label><input name="q0" type="radio" value="0"/> Um comportamento do objeto</label><label><input name="q0" type="radio" value="1"/> Uma classe vazia</label><label><input name="q0" type="radio" value="2"/> Somente um número</label><p class="feedback" hidden="" id="fb3-0"></p></fieldset><fieldset><legend>2. Em kael.atacar(javali), quem é self?</legend><label><input name="q1" type="radio" value="0"/> javali</label><label><input name="q1" type="radio" value="1"/> kael</label><label><input name="q1" type="radio" value="2"/> Monstro</label><p class="feedback" hidden="" id="fb3-1"></p></fieldset><fieldset><legend>3. Na chamada kael.atacar(javali), javali é...</legend><label><input name="q2" type="radio" value="0"/> Um argumento</label><label><input name="q2" type="radio" value="1"/> O nome da classe</label><label><input name="q2" type="radio" value="2"/> Uma palavra reservada</label><p class="feedback" hidden="" id="fb3-2"></p></fieldset><fieldset><legend>4. Qual instrução devolve um valor reutilizável?</legend><label><input name="q3" type="radio" value="0"/> print</label><label><input name="q3" type="radio" value="1"/> pass</label><label><input name="q3" type="radio" value="2"/> return</label><p class="feedback" hidden="" id="fb3-3"></p></fieldset><fieldset><legend>5. Um monstro com 5 HP recebe ataque de força 20. Qual dano efetivo?</legend><label><input name="q4" type="radio" value="0"/> 20</label><label><input name="q4" type="radio" value="1"/> 5</label><label><input name="q4" type="radio" value="2"/> -15</label><p class="feedback" hidden="" id="fb3-4"></p></fieldset><fieldset><legend>6. Quem deve controlar a vida do monstro no modelo apresentado?</legend><label><input name="q5" type="radio" value="0"/> O atacante diretamente</label><label><input name="q5" type="radio" value="1"/> O próprio monstro</label><label><input name="q5" type="radio" value="2"/> A função print</label><p class="feedback" hidden="" id="fb3-5"></p></fieldset><button type="submit">Corrigir missão</button> <button class="secondary reset" data-chapter="3" type="button">Refazer</button><p aria-live="polite" class="score" id="score3"></p></form><details><summary>Desafio de escrita de código</summary><p>Crie uma poção que recupera vida sem ultrapassar a vida máxima e retorna a cura efetiva. Considere valores não negativos.</p><textarea aria-label="Sua solução" id="write3" placeholder="Escreva sua solução…" spellcheck="false"></textarea><details><summary>Ver solução de referência testada</summary><pre>class Pocao:
+    def __init__(self, cura):
+        self.cura = cura
+
+    def usar(self, alvo):
+        anterior = alvo.vida
+        alvo.vida = min(alvo.vida_maxima, alvo.vida + self.cura)
+        return alvo.vida - anterior
+
+class Alvo:
+    vida = 70
+    vida_maxima = 100
+
+kael = Alvo()
+assert Pocao(50).usar(kael) == 30
+assert kael.vida == 100</pre></details><p class="muted">Compare sua resposta com o exemplo. O leitor não executa Python.</p></details></div><details class="editorial"><summary>Nota editorial da prévia</summary>A prancha de responsabilidades retorna o dano solicitado, não o dano efetivo. Use o código de referência abaixo, que foi testado.</details><button class="next" data-chapter="3">Concluir capítulo e avançar</button></section><section class="chapter" id="c4"><div class="chapterhead"><span class="eyebrow">Capítulo 4 · em produção</span><h2>Além dos portões</h2></div>
+<figure><img alt="A recompensa e o caminho para Brom" aria-label="Ampliar: A recompensa e o caminho para Brom" decoding="async" height="1312" loading="lazy" role="button" src="../imagens/2d9ec2bdcf20700a7b03dcbd83a3b108f2e7c22061164a9f31efcbe3da92a7ee.jpg" tabindex="0" width="1199"/><figcaption>01 · A recompensa desaparecida</figcaption></figure>
+<figure><img alt="Na ferraria, Brom apresenta uma espada e uma poção; Lyra explica que elas têm funções diferentes." aria-label="Ampliar: Na ferraria" decoding="async" height="1312" loading="lazy" role="button" src="../imagens/aad8537e6a234e5eaa07dea2fe3f66f04ee698aaa47e5fcab353789f01604336.jpg" tabindex="0" width="1199"/><figcaption>02 · Na ferraria</figcaption></figure><figure><img alt="Brom mostra a espada ornamentada. Kael pergunta se precisa modelar cada detalhe, e Lyra explica que abstração é escolher os detalhes relevantes." loading="lazy" src="../imagens/3fb7ff55256154ed839326a2369b325f377e0b1e669c54367c0726a7abeecbc0.webp" tabindex="0"/><figcaption>03 · O que importa</figcaption></figure><div class="draft"><span class="eyebrow">Complemento didático · cena 03</span>
+<p>Lyra projeta a espada sobre a bancada. — Para o combate, precisamos saber o dano e a durabilidade. Não precisamos simular cada átomo do metal. Isso é abstração: representar aquilo que importa para o objetivo.</p><p>— Então para uma loja o preço importa, mas para um golpe talvez não.</p><p>— Exato. Agora escolha as entidades, seus atributos e suas responsabilidades. Isso é modelar.</p>
+<div class="models"><div><strong>Espada</strong><hr/>nome<br/>dano<br/>durabilidade<hr/>desgastar(quantidade)</div><div><strong>Poção</strong><hr/>nome<br/>cura<hr/>usar(alvo)</div></div>
+<p>— Uma classe para cada uma? — pergunta Ren.</p><p>— Neste caso, sim. Não é obrigatório criar uma classe para tudo; usamos classes quando ajudam a representar estado e comportamento de maneira útil.</p>
+</div><div class="draft"><span class="eyebrow">Sequência 04 · montagem provisória</span><h3>04 · Da bancada ao código</h3><figure><img alt="Brom apresenta uma espada e uma poção, explicando que cada instância possui seus próprios valores." loading="lazy" src="../imagens/f7910ce6b787834867cba0d9b764c3a45cc3813644c802c159a8b9665c373829.webp" tabindex="0"/><figcaption>04 · Detalhe da bancada — arte parcial</figcaption></figure><p>Ren escreve os modelos. Lyra observa a execução enquanto Brom testa uma espada no cepo de madeira.</p><pre>class Espada:
+    def __init__(self, nome, dano, durabilidade):
+        self.nome = nome
+        self.dano = dano
+        self.durabilidade = durabilidade
+
+    def desgastar(self, quantidade):
+        self.durabilidade = max(0, self.durabilidade - quantidade)
+
+class Pocao:
+    def __init__(self, nome, cura):
+        self.nome = nome
+        self.cura = cura
+
+    def usar(self, alvo):
+        antes = alvo.vida
+        alvo.vida = min(alvo.vida_maxima, antes + self.cura)
+        return alvo.vida - antes</pre><p>— A espada cuida do desgaste, e a poção da recuperação — diz Ren. — Agora consigo criar várias de cada.</p><p>Lyra assente. — E um objeto específico terá os valores que você fornecer na criação.</p></div><figure><img alt="Brom oferece a espada a Kael; ela cai e Lyra explica que falta ligar os objetos." height="1312" loading="lazy" src="../imagens/b3601cb8267473d0cd11e5f89e61b8171c346abd7fc1dae08ba94c3d11235f5c.jpg" tabindex="0" width="1199"/><figcaption>05 · Uma espada sem dono</figcaption></figure>
+<div class="end"><span class="eyebrow">Revisão do capítulo 4</span><h3>Missão da ferraria</h3><details><summary>Código Python de referência · testado</summary><p>Exemplo independente que preserva o método de ataque do capítulo anterior. O equipamento será associado ao personagem no próximo capítulo.</p><pre>class Espada:
+    def __init__(self, nome, dano, durabilidade):
+        self.nome = nome
+        self.dano = dano
+        self.durabilidade = durabilidade
+
+    def desgastar(self, quantidade):
+        self.durabilidade = max(0, self.durabilidade - quantidade)
+
+class Pocao:
+    def __init__(self, nome, cura):
+        self.nome = nome
+        self.cura = cura
+
+    def usar(self, alvo):
+        antes = alvo.vida
+        alvo.vida = min(alvo.vida_maxima, antes + self.cura)
+        return alvo.vida - antes
+
+class Personagem:
+    def __init__(self, nome, vida, forca):
+        self.nome = nome
+        self.vida = vida
+        self.vida_maxima = vida
+        self.forca = forca
+
+    def atacar(self, alvo):
+        return alvo.receber_dano(self.forca)
+
+espada = Espada("Espada de ferro", 30, 100)
+pocao = Pocao("Pocao de cura", 50)
+kael = Personagem("Kael", 100, 20)
+kael.vida = 90
+espada.desgastar(10)
+print(espada.nome, espada.durabilidade)
+print(pocao.usar(kael), kael.vida)
+assert espada.durabilidade == 90
+assert kael.vida == 100
+</pre><button class="copy" data-copy="4">Copiar código</button><h4>Saída verificada</h4><pre>Espada de ferro 90
+10 100
+</pre></details><form data-chapter="4" id="quiz4"><fieldset><legend>1. Qual é o objetivo da abstração?</legend><label><input name="q0" type="radio" value="0"/> Copiar todos os detalhes de um objeto real</label><label><input name="q0" type="radio" value="1"/> Selecionar informações e comportamentos relevantes ao problema</label><label><input name="q0" type="radio" value="2"/> Eliminar todos os atributos</label><p class="feedback" hidden="" id="fb4-0"></p></fieldset><fieldset><legend>2. Qual é um atributo útil para a espada no sistema de combate?</legend><label><input name="q1" type="radio" value="0"/> Dano</label><label><input name="q1" type="radio" value="1"/> Nome do programador</label><label><input name="q1" type="radio" value="2"/> Cor da janela do editor</label><p class="feedback" hidden="" id="fb4-1"></p></fieldset><fieldset><legend>3. Qual é um comportamento adequado da poção?</legend><label><input name="q2" type="radio" value="0"/> Cadastrar todos os jogadores</label><label><input name="q2" type="radio" value="1"/> Abrir o mapa da cidade</label><label><input name="q2" type="radio" value="2"/> Recuperar vida do alvo</label><p class="feedback" hidden="" id="fb4-2"></p></fieldset><fieldset><legend>4. Por que Espada e Pocao podem ser classes distintas?</legend><label><input name="q3" type="radio" value="0"/> Porque possuem responsabilidades e dados específicos</label><label><input name="q3" type="radio" value="1"/> Porque Python não aceita classes com atributos semelhantes</label><label><input name="q3" type="radio" value="2"/> Porque objetos não podem interagir</label><p class="feedback" hidden="" id="fb4-3"></p></fieldset><fieldset><legend>5. A espada possui 100 de durabilidade e desgasta 10. Qual o novo valor?</legend><label><input name="q4" type="radio" value="0"/> 100</label><label><input name="q4" type="radio" value="1"/> 90</label><label><input name="q4" type="radio" value="2"/> 110</label><p class="feedback" hidden="" id="fb4-4"></p></fieldset><fieldset><legend>6. Kael possui 90 de 100 HP e usa uma poção de 50. Qual a cura efetiva?</legend><label><input name="q5" type="radio" value="0"/> 50</label><label><input name="q5" type="radio" value="1"/> 140</label><label><input name="q5" type="radio" value="2"/> 10</label><p class="feedback" hidden="" id="fb4-5"></p></fieldset><button type="submit">Corrigir missão</button> <button class="secondary reset" data-chapter="4" type="button">Refazer</button><p aria-live="polite" class="score" id="score4"></p></form><details><summary>Desafio de escrita de código</summary><p>Modele Produto com nome, preço e estoque. Crie vender(quantidade), que devolve True quando a quantidade é positiva e disponível, reduzindo o estoque; caso contrário, devolve False sem alterar o estoque. Considere quantidades inteiras.</p><textarea aria-label="Sua solução" id="write4" placeholder="Escreva sua solução…" spellcheck="false"></textarea><details><summary>Ver solução de referência testada</summary><pre>class Produto:
+    def __init__(self, nome, preco, estoque):
+        self.nome = nome
+        self.preco = preco
+        self.estoque = estoque
+
+    def vender(self, quantidade):
+        if quantidade &lt;= 0 or quantidade &gt; self.estoque:
+            return False
+        self.estoque -= quantidade
+        return True
+
+p = Produto("Pocao", 15, 5)
+assert p.vender(2) is True
+assert p.estoque == 3
+assert p.vender(4) is False
+assert p.vender(0) is False
+assert p.estoque == 3</pre></details><p class="muted">Compare com o exemplo; o leitor não executa Python.</p></details></div><button class="next" data-chapter="4">Concluir capítulo e avançar</button></section><section class="chapter" id="c5"><div class="chapterhead"><span class="eyebrow">Capítulo 5 · Prévia editorial</span><h2>A espada de Brom</h2></div><figure><img alt="Kael recolhe a espada e Lyra identifica a referência ausente" height="1312" loading="lazy" role="button" src="../imagens/00fefb4214c563daad24e928c6a3f1a279f984f4aa53c6aa62a2d47a7f8257c3.jpg" tabindex="0" width="1199"/><figcaption>01 · Duas entidades, nenhuma ligação</figcaption></figure><figure><img alt="Kael segura a espada enquanto o editor mostra a atribuição da referência kael.arma = espada" height="293" loading="lazy" role="button" src="../imagens/a5c82a56f960b1ed91453104fa5c4b9e5c6a281bc69a0670e948bd06243224f1.jpg" tabindex="0" width="672"/><figcaption>Complemento visual · 02 — Uma ligação, não uma cópia</figcaption></figure><div class="draft"><span class="eyebrow">Sequência 02 · parcialmente ilustrada</span><h3>Uma ligação, não uma cópia</h3><p>Ren abre o editor. — Então eu guardo a espada dentro do meu personagem?</p><p>Lyra balança a cabeça. — Guarda a referência dela. A espada continua sendo o mesmo objeto.</p><pre>kael.arma = espada
+print(kael.arma is espada)  # True</pre><div class="models"><div><b>kael · Personagem</b><hr/>arma → espada</div><div><b>espada · Espada</b><hr/>nome: Espada de Brom<br/>dano: 30<br/>durabilidade: 100</div></div><p>Kael prende a espada ao cinto. Desta vez, ela fica no lugar. No motor fictício do jogo, a ligação permite que o equipamento seja exibido.</p></div><figure><img alt="Darius pega a espada emprestada, testa no cepo e devolve a mesma lâmina marcada. Lyra explica que é a mesma espada." height="1312" loading="lazy" role="button" src="../imagens/1c72f3a6ea9e83181abdbd7a5c4fc0075d4e6aa6f56a4527143761453eca129a.jpg" tabindex="0" width="1199"/><figcaption>03 · O empréstimo</figcaption></figure><div class="bridge"><span class="eyebrow">Sequência 03 · complemento de código</span><h3>Por que a marca apareceu?</h3><p>Ren abre o console para reproduzir o empréstimo em um teste de diagnóstico: as duas referências apontam para a mesma espada.</p><pre>darius.arma = espada
+darius.arma.desgastar(10)
+print(kael.arma.durabilidade)  # 90</pre><p>Lyra explica: não existem duas espadas. Existem duas referências para a mesma espada. O desgaste é visível por ambas.</p><div class="models"><div>kael.arma →<hr/>darius.arma →</div><div><b>Uma única espada</b><hr/>durabilidade: 90</div></div><p>Para o jogo real, será necessário controlar a posse e impedir equipamento simultâneo; este é apenas um teste de referências.</p></div><div class="bridge"><span class="eyebrow">Diagrama de Lyra · identidade e igualdade</span><div class="models"><div><b>espada</b><hr/>Objeto A<br/>nome: Espada de Brom<br/>dano: 30<br/>durabilidade: 90</div><div><b>outra</b><hr/>Objeto B<br/>nome: Espada de Brom<br/>dano: 30<br/>durabilidade: 90</div></div><p>Mesmo conteúdo, dois objetos distintos. <code>espada is outra</code> → False. <code>espada == outra</code> → False nesta classe; comparar os atributos explicitamente pode retornar True.</p><pre>print(vars(espada) == vars(outra))  # True</pre></div><div class="draft"><span class="eyebrow">Sequência 04 · diagrama concluído; arte narrativa pendente</span><h3>Igual não significa o mesmo</h3><p>Brom coloca uma segunda espada idêntica sobre a mesa. Ren compara os objetos.</p><pre>outra = Espada("Espada de Brom", 30, 90)
+print(espada is outra)  # False
+print(espada == outra)  # False neste modelo</pre><p>— Duas espadas podem ter características iguais e continuar sendo objetos diferentes — diz Lyra. — <code>is</code> verifica identidade. <code>==</code> verifica igualdade segundo a regra do tipo; nesta classe não definimos igualdade personalizada.</p><p>— Igualdade de valores não significa que os objetos sejam o mesmo.</p></div><figure><img alt="Kael pergunta como representar um personagem sem arma. Lyra explica que None indica ausência de objeto." height="236" loading="lazy" role="button" src="../imagens/459c0ca60c162d5f180c48c355182634dfa9e2a96db0e102273a0c2107ef2c89.jpg" tabindex="0" width="503"/><figcaption>Complemento ilustrado · 05 — O cinto vazio</figcaption></figure><div class="draft"><span class="eyebrow">Sequência 05 · parcialmente ilustrada; carta ainda sem arte</span><h3>O cinto vazio</h3><p>Ren cria os métodos equipar e desequipar, inicializando <code>self.arma = None</code>. Quando troca a arma, somente a referência do seu personagem muda. Quando desequipa, devolve a arma anterior e deixa o espaço vazio.</p><pre>def equipar(self, arma):
+    self.arma = arma
+
+def desequipar(self):
+    anterior = self.arma
+    self.arma = None
+    return anterior</pre><p>— Ótimo. Agora falta onde guardar as outras armas — diz Ren.</p><p>Brom aponta para uma mochila velha. — E se quiser carregar mais de uma?</p><p>Uma carta desliza por baixo da porta. O selo da guilda está partido. Darius a recolhe, e seu sorriso desaparece. — Vocês precisam ver isto.</p><p><b>Fim do capítulo 5.</b> Próximo: A guilda dos aventureiros.</p></div><div class="end"><span class="eyebrow">Revisão do capítulo 5</span><h3>Missão do equipamento</h3><details><summary>Código Python de referência · testado</summary><p>Exemplo completo do relacionamento personagem–arma, preservando o combate. A validação de tipos, quantidades e posse será aprofundada posteriormente.</p><pre>class Espada:
+    def __init__(self, nome, dano, durabilidade):
+        self.nome = nome
+        self.dano = dano
+        self.durabilidade = durabilidade
+
+    def desgastar(self, quantidade):
+        self.durabilidade = max(0, self.durabilidade - quantidade)
+
+class Personagem:
+    def __init__(self, nome, vida, forca):
+        self.nome = nome
+        self.vida = vida
+        self.vida_maxima = vida
+        self.forca = forca
+        self.arma = None
+
+    def equipar(self, arma):
+        self.arma = arma
+
+    def desequipar(self):
+        anterior = self.arma
+        self.arma = None
+        return anterior
+
+    def atacar(self, alvo):
+        dano = self.forca
+        if self.arma is not None and self.arma.durabilidade &gt; 0:
+            dano += self.arma.dano
+            self.arma.desgastar(1)
+        return alvo.receber_dano(dano)
+
+espada = Espada("Espada de Brom", 30, 100)
+kael = Personagem("Kael", 100, 20)
+darius = Personagem("Darius", 150, 30)
+kael.equipar(espada)
+print(kael.arma is espada)
+# Teste de compartilhamento, não regra de posse do RPG.
+darius.equipar(espada)
+darius.arma.desgastar(10)
+print(kael.arma.durabilidade, espada.durabilidade)
+outra = Espada("Espada de Brom", 30, 90)
+print(espada is outra, espada == outra)
+print(kael.desequipar() is espada, kael.arma)
+print(darius.arma is espada)
+assert espada.durabilidade == 90
+assert kael.arma is None
+assert darius.arma is espada
+kael.equipar(outra)
+assert kael.arma is outra and darius.arma is espada
+</pre><button class="copy" data-copy="5">Copiar código</button><h4>Saída verificada</h4><pre>True
+90 90
+False False
+True None
+True
+</pre></details><form data-chapter="5" id="quiz5"><fieldset><legend>1. O que fica armazenado em kael.arma após kael.arma = espada?</legend><label><input name="q0" type="radio" value="0"/> Uma cópia independente</label><label><input name="q0" type="radio" value="1"/> Uma referência ao mesmo objeto</label><label><input name="q0" type="radio" value="2"/> O nome da classe Espada</label><p class="feedback" hidden="" id="fb5-0"></p></fieldset><fieldset><legend>2. Se duas referências apontam à mesma espada e uma reduz a durabilidade, o que a outra observa?</legend><label><input name="q1" type="radio" value="0"/> A nova durabilidade</label><label><input name="q1" type="radio" value="1"/> Sempre o valor original</label><label><input name="q1" type="radio" value="2"/> Um objeto novo</label><p class="feedback" hidden="" id="fb5-1"></p></fieldset><fieldset><legend>3. Qual operador compara identidade de objetos?</legend><label><input name="q2" type="radio" value="0"/> ==</label><label><input name="q2" type="radio" value="1"/> is</label><label><input name="q2" type="radio" value="2"/> +=</label><p class="feedback" hidden="" id="fb5-2"></p></fieldset><fieldset><legend>4. Duas instâncias de Espada têm atributos idênticos, sem __eq__ personalizado. Qual é o resultado de espada1 == espada2?</legend><label><input name="q3" type="radio" value="0"/> True necessariamente</label><label><input name="q3" type="radio" value="1"/> False para essas instâncias distintas</label><label><input name="q3" type="radio" value="2"/> Uma exceção</label><p class="feedback" hidden="" id="fb5-3"></p></fieldset><fieldset><legend>5. O que significa kael.arma = None?</legend><label><input name="q4" type="radio" value="0"/> O personagem não tem arma associada</label><label><input name="q4" type="radio" value="1"/> A espada foi necessariamente destruída</label><label><input name="q4" type="radio" value="2"/> A classe Espada foi apagada</label><p class="feedback" hidden="" id="fb5-4"></p></fieldset><fieldset><legend>6. Ao substituir a arma de Kael, o objeto anterior...</legend><label><input name="q5" type="radio" value="0"/> É sempre destruído</label><label><input name="q5" type="radio" value="1"/> É automaticamente copiado</label><label><input name="q5" type="radio" value="2"/> Pode continuar existindo se outra referência o mantém acessível</label><p class="feedback" hidden="" id="fb5-5"></p></fieldset><fieldset><legend>7. Qual regra ainda falta para impedir que dois personagens equipem a mesma espada?</legend><label><input name="q6" type="radio" value="0"/> Uma regra explícita de posse ou transferência</label><label><input name="q6" type="radio" value="1"/> Trocar todos os nomes por números</label><label><input name="q6" type="radio" value="2"/> Usar print</label><p class="feedback" hidden="" id="fb5-6"></p></fieldset><button type="submit">Corrigir missão</button> <button class="secondary reset" type="button">Refazer</button><p aria-live="polite" class="score" id="score5"></p></form><details><summary>Desafio de escrita de código</summary><p>Modele Montaria (nome, energia) e Cavaleiro (nome, montaria inicialmente None). Implemente montar e desmontar. Demonstre compartilhamento de uma montaria e prove que desmontar um cavaleiro não remove a referência do outro.</p><textarea aria-label="Sua solução" id="write5" placeholder="Escreva sua solução…" spellcheck="false"></textarea><details><summary>Ver solução de referência testada</summary><pre>class Montaria:
+    def __init__(self, nome, energia):
+        self.nome = nome
+        self.energia = energia
+
+class Cavaleiro:
+    def __init__(self, nome):
+        self.nome = nome
+        self.montaria = None
+
+    def montar(self, montaria):
+        self.montaria = montaria
+
+    def desmontar(self):
+        anterior = self.montaria
+        self.montaria = None
+        return anterior
+
+cavalo = Montaria("Bruma", 100)
+a = Cavaleiro("Kael")
+b = Cavaleiro("Darius")
+a.montar(cavalo)
+b.montar(cavalo)
+b.montaria.energia -= 20
+assert a.montaria.energia == 80
+assert a.desmontar() is cavalo
+assert a.montaria is None and b.montaria is cavalo
+</pre></details><p class="muted">Compare com o exemplo; o leitor não executa Python.</p></details></div><button class="next" data-chapter="5">Concluir e avançar</button></section><section class="chapter" id="c6"><div class="chapterhead"><span class="eyebrow">Capítulo 6 · Três pranchas ilustradas · arte parcial</span><h2>A guilda dos aventureiros</h2></div>
+<figure><img alt="Darius mostra a carta e convida Kael e Lyra para a guilda" aria-label="Ampliar: A carta de Darius" decoding="async" height="1312" loading="lazy" role="button" src="../imagens/18e743819e9e2fe44b7c1c6fa86781d47c30294b70c495f475312efed0ade235.jpg" tabindex="0" width="1199"/><figcaption>01 · A carta de Darius</figcaption></figure><div class="bridge">Na mesa de recrutamento, o registro rejeita a operação: a equipe ainda não tem uma coleção de membros inicializada.</div>
+<div class="draft"><span class="eyebrow">02 · Uma lista de aventureiros</span><h3>Quem vem conosco?</h3><p>Ren escreve uma lista. Lyra aponta para os retratos no balcão. — Não guarde só os nomes. Você vai precisar consultar a vida, a força e o equipamento de cada aventureiro.</p><pre>membros = [kael, darius]
+print(membros[0].nome)  # Kael
+for p in membros:
+    print(p.nome, p.vida)</pre><div class="models"><div><b>membros[0]</b><hr/>→ Kael<br/>vida: 100</div><div><b>membros[1]</b><hr/>→ Darius<br/>vida: 150</div></div><p>— Se eu tirar alguém da lista, ele some do mundo? — Não. Você retira a referência da lista; ele pode continuar existindo em outros lugares.</p></div>
+<div class="draft"><span class="eyebrow">03 · Três tipos de conexão</span><h3>O mapa de Lyra</h3><p>Lyra desenha sobre o balcão. — Você pode conversar com Brom sem possuir Brom. Pode participar de uma guilda e sair dela. E pode ter um inventário que faz parte do seu personagem. Não são a mesma regra.</p><div class="relation"><strong>Associação simples</strong><div class="rel-line"><span>Kael</span><b>────────</b><span>Brom</span></div><p>Os objetos se relacionam sem uma regra todo–parte.</p></div><div class="relation"><strong>Agregação</strong><div class="rel-line"><span>Guilda</span><b>◇──────</b><span>Aventureiros</span></div><p>O todo reúne partes que podem existir independentemente. O losango vazio marca o todo.</p></div><div class="relation"><strong>Composição</strong><div class="rel-line"><span>Kael</span><b>◆──────</b><span>Inventário</span></div><p>No nosso modelo, o personagem cria e possui seu inventário exclusivo. O losango preenchido marca o todo.</p></div><p class="muted">São decisões de modelagem. Uma atribuição ou lista em Python não garante, sozinha, propriedade exclusiva nem destruição automática. Referências externas podem manter objetos acessíveis.</p></div>
+<figure><img alt="Kael coloca a espada na mochila; Darius vê a mesma arma em sua mochila; Lyra identifica a lista compartilhada." aria-label="Ampliar: A mochila errada" decoding="async" height="1312" loading="lazy" role="button" src="../imagens/595b3b7c8e01a746bf96f8ae1fe6518c0784df4d8bbcdfd1b35724ff54330598.jpg" tabindex="0" width="1199"/><figcaption>04 · A mochila errada</figcaption></figure><div class="draft"><span class="eyebrow">04 · Complemento técnico da prancha</span><h3>Uma armadilha silenciosa</h3><p>Ren cria dois inventários e coloca uma espada no primeiro. Darius abre a própria mochila e encontra a espada também.</p><pre>class InventarioErrado:
+    itens = []
+
+a = InventarioErrado()
+b = InventarioErrado()
+a.itens.append("Espada")
+print(b.itens)  # ['Espada']</pre><p>— Nem precisei roubar — brinca Darius.</p><p>Lyra aponta para a lista. — Você colocou uma lista mutável na classe. Crie uma lista nova em cada instância.</p><pre>class Inventario:
+    def __init__(self):
+        self.itens = []</pre><div class="models"><div><b>Kael</b><hr/>Inventário A<br/>→ espada</div><div><b>Darius</b><hr/>Inventário B<br/>→ lista vazia</div></div><aside aria-label="Uma lista compartilhada × duas listas independentes" class="visual-note"><span class="eyebrow">Visão de desenvolvedor · diagrama</span><h4>Uma lista compartilhada × duas listas independentes</h4><div class="visual-compare"><div class="visual-case"><b>Antes · atributo de classe</b><div class="visual-pair"><span>a.itens</span><span>b.itens</span></div><div class="visual-arrow">↘   ↙</div><div class="visual-node">Lista única<br/><code>["Espada"]</code></div><p><code>a.itens is b.itens</code> → True</p></div><div class="visual-case"><b>Depois · atributo de instância</b><div class="visual-pair"><span>a.itens</span><span>b.itens</span></div><div class="visual-pair visual-arrow"><span>↓</span><span>↓</span></div><div class="visual-pair"><span class="visual-node"><code>["Espada"]</code></span><span class="visual-node"><code>[]</code></span></div><p><code>a.itens is b.itens</code> → False</p></div></div><p>O <code>__init__</code> cria uma lista nova para cada inventário. Isso não copia automaticamente os itens que você acrescentar depois.</p></aside></div><figure><img alt="Kael segura a espada enquanto Darius encontra apenas seus próprios pertences. Lyra explica que cada mochila tem sua própria lista." aria-label="Ampliar: A correção das mochilas" decoding="async" height="1312" loading="lazy" role="button" src="../imagens/b09ff7f7a3ab8e3883bb2909e87004736138132fb92f0d7897b57bb3f898c748.jpg" tabindex="0" width="1199"/><figcaption>04b · Adeus, espada grátis</figcaption></figure>
+<div class="draft"><span class="eyebrow">05 · Partida</span><h3>A equipe Aurora</h3><p>Ren implementa recrutar, dispensar e listar. A funcionária confirma a equipe, mas o registro da expedição anterior está estranho: um quarto nome aparece e desaparece da tela.</p><p>— Darius, eram três desaparecidos, não eram?</p><p>Ele não responde de imediato. Lyra registra o erro. — Vamos guardar isso para depois.</p><p>Os portões se abrem. A primeira missão oficial começa.</p><p><b>Fim do capítulo 6.</b> Próximo: Algo está errado.</p></div><div class="end"><span class="eyebrow">Revisão do capítulo 6</span><h3>Missão da guilda</h3><details><summary>Código Python de referência · testado</summary><p>Exemplo executável de inventário e guilda. O combate do capítulo anterior não está reproduzido neste recorte; o foco são coleções e relações.</p><pre>class Espada:
+    def __init__(self, nome, dano, durabilidade):
+        self.nome = nome
+        self.dano = dano
+        self.durabilidade = durabilidade
+
+class Inventario:
+    def __init__(self):
+        self.itens = []
+
+    def guardar(self, item):
+        self.itens.append(item)
+
+    def retirar(self, item):
+        if item in self.itens:
+            self.itens.remove(item)
+            return item
+        return None
+
+class Personagem:
+    def __init__(self, nome, vida, forca):
+        self.nome = nome
+        self.vida = vida
+        self.vida_maxima = vida
+        self.forca = forca
+        self.arma = None
+        self.inventario = Inventario()
+
+    def equipar(self, arma):
+        self.arma = arma
+
+    def desequipar(self):
+        anterior = self.arma
+        self.arma = None
+        return anterior
+
+class Guilda:
+    def __init__(self, nome):
+        self.nome = nome
+        self.membros = []
+
+    def recrutar(self, personagem):
+        if personagem not in self.membros:
+            self.membros.append(personagem)
+
+    def dispensar(self, personagem):
+        if personagem in self.membros:
+            self.membros.remove(personagem)
+
+    def listar(self):
+        return [p.nome for p in self.membros]
+
+kael = Personagem("Kael", 100, 20)
+darius = Personagem("Darius", 150, 30)
+espada = Espada("Espada de Brom", 30, 100)
+kael.inventario.guardar(espada)
+assert kael.inventario.itens[0] is espada
+assert darius.inventario.itens == []
+assert kael.inventario is not darius.inventario
+
+guilda = Guilda("Aurora")
+guilda.recrutar(kael)
+guilda.recrutar(darius)
+guilda.recrutar(kael)
+print(guilda.listar())
+guilda.dispensar(darius)
+print(guilda.listar())
+print(darius.nome, darius.vida)
+print(len(kael.inventario.itens), len(darius.inventario.itens))
+assert guilda.membros == [kael]
+assert darius.vida == 150
+assert kael.inventario.retirar(espada) is espada
+assert kael.inventario.retirar(espada) is None
+</pre><button class="copy" data-copy="6">Copiar código</button><h4>Saída verificada</h4><pre>['Kael', 'Darius']
+['Kael']
+Darius 150
+1 0
+</pre></details><form data-chapter="6" id="quiz6"><fieldset><legend>1. Qual estrutura armazena vários objetos em Guilda?</legend><label><input name="q0" type="radio" value="0"/> Uma lista</label><label><input name="q0" type="radio" value="1"/> Um número inteiro</label><label><input name="q0" type="radio" value="2"/> Uma string</label><p class="feedback" hidden="" id="fb6-0"></p></fieldset><fieldset><legend>2. O que acontece quando Darius é removido de guilda.membros?</legend><label><input name="q1" type="radio" value="0"/> O personagem é necessariamente destruído</label><label><input name="q1" type="radio" value="1"/> A guilda deixa de referenciá-lo na lista</label><label><input name="q1" type="radio" value="2"/> Todos os atributos de Darius são apagados</label><p class="feedback" hidden="" id="fb6-1"></p></fieldset><fieldset><legend>3. Qual relação representa uma guilda com aventureiros que existem independentemente dela?</legend><label><input name="q2" type="radio" value="0"/> Agregação</label><label><input name="q2" type="radio" value="1"/> Herança obrigatória</label><label><input name="q2" type="radio" value="2"/> Composição obrigatória</label><p class="feedback" hidden="" id="fb6-2"></p></fieldset><fieldset><legend>4. No modelo em que cada personagem cria e possui seu próprio Inventario, qual relação foi escolhida?</legend><label><input name="q3" type="radio" value="0"/> Identidade</label><label><input name="q3" type="radio" value="1"/> Composição</label><label><input name="q3" type="radio" value="2"/> Igualdade</label><p class="feedback" hidden="" id="fb6-3"></p></fieldset><fieldset><legend>5. Por que self.itens = [] está dentro do __init__?</legend><label><input name="q4" type="radio" value="0"/> Para que cada inventário tenha sua própria lista</label><label><input name="q4" type="radio" value="1"/> Para tornar a lista global</label><label><input name="q4" type="radio" value="2"/> Para que todos usem a mesma lista</label><p class="feedback" hidden="" id="fb6-4"></p></fieldset><fieldset><legend>6. Qual é o risco de definir itens = [] diretamente na classe?</legend><label><input name="q5" type="radio" value="0"/> Não compila</label><label><input name="q5" type="radio" value="1"/> Listas deixam de aceitar objetos</label><label><input name="q5" type="radio" value="2"/> Instâncias podem compartilhar a mesma lista mutável</label><p class="feedback" hidden="" id="fb6-5"></p></fieldset><fieldset><legend>7. Se a guilda guarda kael em sua lista, alterar kael.vida é visível por meio dessa lista?</legend><label><input name="q6" type="radio" value="0"/> Não</label><label><input name="q6" type="radio" value="1"/> Sim, pois é o mesmo objeto</label><label><input name="q6" type="radio" value="2"/> Somente após recriar a guilda</label><p class="feedback" hidden="" id="fb6-6"></p></fieldset><fieldset><legend>8. Qual é a diferença entre uma associação simples e agregação?</legend><label><input name="q7" type="radio" value="0"/> Agregação representa um todo e suas partes independentes</label><label><input name="q7" type="radio" value="1"/> Associação sempre destrói os objetos</label><label><input name="q7" type="radio" value="2"/> Não existe diferença de modelagem</label><p class="feedback" hidden="" id="fb6-7"></p></fieldset><button type="submit">Corrigir missão</button> <button class="secondary reset" type="button">Refazer</button><p aria-live="polite" class="score" id="score6"></p></form><details><summary>Desafio de escrita de código</summary><p>Crie as classes Membro e Equipe. Implemente adicionar, remover e nomes. Impeça duplicatas, garanta listas independentes e demonstre que remover um membro da equipe não o destrói.</p><textarea aria-label="Sua solução" id="write6" placeholder="Escreva sua solução…" spellcheck="false"></textarea><details><summary>Ver solução de referência testada</summary><pre>class Membro:
+    def __init__(self, nome):
+        self.nome = nome
+
+class Equipe:
+    def __init__(self):
+        self.membros = []
+
+    def adicionar(self, membro):
+        if membro not in self.membros:
+            self.membros.append(membro)
+
+    def remover(self, membro):
+        if membro in self.membros:
+            self.membros.remove(membro)
+
+    def nomes(self):
+        return [m.nome for m in self.membros]
+
+a = Membro("Kael")
+b = Membro("Darius")
+equipe = Equipe()
+outra = Equipe()
+equipe.adicionar(a)
+equipe.adicionar(b)
+equipe.adicionar(a)
+assert equipe.nomes() == ["Kael", "Darius"]
+assert outra.nomes() == []
+equipe.remover(a)
+assert equipe.nomes() == ["Darius"]
+assert a.nome == "Kael"
+</pre></details><p class="muted">O leitor não executa código Python.</p></details></div><button class="next" data-chapter="6">Concluir capítulo</button></section><section class="chapter" id="c7"><div class="chapterhead"><span class="eyebrow">Capítulo 7 · Abertura ilustrada · demais sequências em roteiro</span><h2>Algo está errado</h2></div>
+<figure><img alt="Darius encontra a mochila; Kael tenta usar uma poção e recebe AttributeError; Lyra aponta o console." aria-label="Ampliar: Darius encontra a mochila; Kael tenta usar uma poção e recebe AttributeError; Lyra aponta o console." decoding="async" height="1312" loading="lazy" role="button" src="../imagens/2df521337822e673d8ce0cd5ce386a546129638893bdc05734dad9ae36c9165e.jpg" tabindex="0" width="1199"/><figcaption>01 · O que ficou para trás</figcaption></figure>
+<div class="draft"><span class="eyebrow">02 · O console</span><h3>Um rastro de chamadas</h3><p>O módulo antigo de Personagem ainda não tem <code>vida_maxima</code>. A chamada da poção tenta acessar o atributo que não existe. Lyra mostra uma versão simplificada do traceback (os números de linha dependem do arquivo).</p><pre>Traceback (most recent call last):
+  File "main.py", line 8, in &lt;module&gt;
+    pocao.usar(kael)
+  File "pocao.py", line 5, in usar
+    alvo.vida = min(alvo.vida_maxima, alvo.vida + self.cura)
+AttributeError: 'Personagem' object has no attribute 'vida_maxima'</pre><div class="relation"><strong>Como investigar</strong><p>1. A última linha informa a classe da exceção e a mensagem.</p><p>2. O quadro imediatamente acima indica a operação que falhou.</p><p>3. Os quadros anteriores mostram quem chamou essa operação.</p></div><p>— Então não é a poção inteira que está quebrada. Falta um atributo do alvo.</p><p>— Isso. Corrija a causa, não apenas a mensagem.</p><pre>self.vida_maxima = vida  # no __init__ de Personagem</pre><p>Ren recria o personagem no ambiente de teste e confirma os atributos. Objetos antigos não recebem automaticamente novos atributos só porque o código da classe foi modificado.</p><aside aria-label="Siga a pilha de chamadas" class="visual-note"><span class="eyebrow">Visão de desenvolvedor · diagrama</span><h4>Siga a pilha de chamadas</h4><div class="visual-flow"><div class="visual-node"><small>1 · Origem</small><br/><code>main.py</code><br/><code>pocao.usar(kael)</code></div><div class="visual-arrow">↓ chamada</div><div class="visual-node"><small>2 · Operação que falhou</small><br/><code>pocao.py · usar()</code><br/><code>alvo.vida_maxima</code></div><div class="visual-arrow">↓ exceção</div><div class="visual-node visual-error"><b>AttributeError</b><br/>O atributo <code>vida_maxima</code> não existe.</div></div><p>Leia primeiro a mensagem final; depois suba até a linha responsável. O erro não indica necessariamente que a função chamadora esteja incorreta.</p></aside></div>
+<div class="draft"><span class="eyebrow">03 · Três tipos de problema</span><h3>Nem todo bug é uma exceção</h3><p>Ren modifica a condição de cura, mas esquece os dois-pontos. O interpretador rejeita o arquivo antes de executar aquele bloco. Ele corrige a sintaxe, executa outra vez e percebe que a vida ultrapassou 100.</p><div class="relation"><strong>Sintaxe — estrutura inválida</strong><pre>if vida &gt; 0
+    print(vida)</pre><p>SyntaxError: expected ':' (mensagem comum em Python 3 recente).</p></div><div class="relation"><strong>Execução — operação inválida</strong><pre>itens = []
+print(itens[0])</pre><p>IndexError: list index out of range. A estrutura do código é válida, mas a operação falha durante a execução.</p></div><div class="relation"><strong>Lógica — resultado incorreto</strong><pre>vida = 80
+vida += 50
+print(vida)  # 130</pre><p>Não há exceção. O valor viola a regra de vida máxima de 100. Use <code>min(100, vida + cura)</code> quando a vida máxima for 100.</p></div><p>— Então o console não avisa de todos os erros?</p><p>— Exato. Para as regras do jogo, precisamos de testes.</p></div>
+<div class="draft"><span class="eyebrow">04 · Diagnóstico</span><h3>Os nomes dos problemas</h3><p>Lyra projeta exemplos isolados. Cada linha abaixo é um teste separado, não uma sequência para executar de uma vez.</p><div class="relation"><strong>TypeError</strong><pre>100 + "20"</pre><p>Tipos incompatíveis com a operação.</p></div><div class="relation"><strong>ValueError</strong><pre>int("cem")</pre><p>O tipo é aceito, mas o valor é inadequado.</p></div><div class="relation"><strong>NameError</strong><pre>print(aventureiro)</pre><p>Nome ainda não definido no contexto.</p></div><div class="relation"><strong>ZeroDivisionError</strong><pre>10 / 0</pre><p>Divisão por zero.</p></div><p>— Posso colocar um teste antes de acessar a mochila? — pergunta Ren.</p><pre>if itens:
+    print(itens[0])
+else:
+    print("Mochila vazia")</pre><p>— Pode. Isso previne esse acesso inválido. Mas nem toda falha é previsível. Para as outras, precisaremos aprender a tratar exceções.</p></div>
+<div class="draft"><span class="eyebrow">05 · A sombra entre as árvores</span><h3>Uma falha diferente</h3><p>Kael finalmente recupera 20 pontos de vida, chegando a 100. Darius encontra o mapa dentro da mochila. A rota termina numa masmorra que não consta nos registros.</p><p>Algo se move entre as árvores. Por um instante, a interface da guilda mostra um nome que nenhum dos dois reconhece: NULL.</p><p>A fada fecha o editor. — Ren, isso não parece um erro do seu código.</p><p>Fim do capítulo 7.</p></div>
+<div class="end"><span class="eyebrow">Revisão do capítulo 7</span><h3>Missão — Investigador de falhas</h3><details><summary>Código Python corrigido · testado</summary><p>Exemplo independente que corrige a inicialização e limita a cura. As falhas deliberadas das cenas foram testadas separadamente.</p><pre>class Personagem:
+    def __init__(self, nome, vida):
+        self.nome = nome
+        self.vida = vida
+        self.vida_maxima = vida
+
+class Pocao:
+    def __init__(self, cura):
+        self.cura = cura
+
+    def usar(self, alvo):
+        antes = alvo.vida
+        alvo.vida = min(alvo.vida_maxima, antes + self.cura)
+        return alvo.vida - antes
+
+kael = Personagem("Kael", 100)
+kael.vida = 80
+pocao = Pocao(50)
+print(pocao.usar(kael))
+print(kael.vida)
+assert kael.vida == 100
+assert pocao.usar(kael) == 0
+</pre><button class="copy" data-copy="7">Copiar código</button><h4>Saída verificada</h4><pre>20
+100
+</pre></details><form data-chapter="7" id="quiz7"><fieldset><legend>1. Qual trecho causa SyntaxError?</legend><label><input name="q0" type="radio" value="0"/> if vida &gt; 0 sem os dois-pontos no final</label><label><input name="q0" type="radio" value="1"/> print(vida) com vida definida</label><label><input name="q0" type="radio" value="2"/> vida = 100</label><p class="feedback" hidden="" id="fb7-0"></p></fieldset><fieldset><legend>2. Qual exceção ocorre ao ler kael.vida_maxima quando o atributo não existe?</legend><label><input name="q1" type="radio" value="0"/> IndexError</label><label><input name="q1" type="radio" value="1"/> AttributeError</label><label><input name="q1" type="radio" value="2"/> ZeroDivisionError</label><p class="feedback" hidden="" id="fb7-1"></p></fieldset><fieldset><legend>3. Qual exceção ocorre em int("cem")?</legend><label><input name="q2" type="radio" value="0"/> ValueError</label><label><input name="q2" type="radio" value="1"/> TypeError</label><label><input name="q2" type="radio" value="2"/> NameError</label><p class="feedback" hidden="" id="fb7-2"></p></fieldset><fieldset><legend>4. Qual exceção ocorre em 100 + "20"?</legend><label><input name="q3" type="radio" value="0"/> SyntaxError</label><label><input name="q3" type="radio" value="1"/> TypeError</label><label><input name="q3" type="radio" value="2"/> IndexError</label><p class="feedback" hidden="" id="fb7-3"></p></fieldset><fieldset><legend>5. Qual exceção ocorre em itens[0] quando itens é []?</legend><label><input name="q4" type="radio" value="0"/> AttributeError</label><label><input name="q4" type="radio" value="1"/> ValueError</label><label><input name="q4" type="radio" value="2"/> IndexError</label><p class="feedback" hidden="" id="fb7-4"></p></fieldset><fieldset><legend>6. Qual exceção ocorre em 10 / 0?</legend><label><input name="q5" type="radio" value="0"/> ZeroDivisionError</label><label><input name="q5" type="radio" value="1"/> NameError</label><label><input name="q5" type="radio" value="2"/> SyntaxError</label><p class="feedback" hidden="" id="fb7-5"></p></fieldset><fieldset><legend>7. Uma poção deixa a vida em 130 quando o máximo é 100, sem lançar exceção. Qual o problema?</legend><label><input name="q6" type="radio" value="0"/> Erro de sintaxe</label><label><input name="q6" type="radio" value="1"/> Erro de lógica</label><label><input name="q6" type="radio" value="2"/> NameError</label><p class="feedback" hidden="" id="fb7-6"></p></fieldset><fieldset><legend>8. Qual é a melhor primeira leitura de um traceback?</legend><label><input name="q7" type="radio" value="0"/> Apagar todas as classes</label><label><input name="q7" type="radio" value="1"/> Ler o tipo e a mensagem ao final, depois rastrear as chamadas</label><label><input name="q7" type="radio" value="2"/> Ignorar a mensagem e reiniciar</label><p class="feedback" hidden="" id="fb7-7"></p></fieldset><fieldset><legend>9. Qual é a diferença entre prevenir e tratar uma exceção?</legend><label><input name="q8" type="radio" value="0"/> São sempre a mesma operação</label><label><input name="q8" type="radio" value="1"/> Prevenir valida antes; tratar responde a uma exceção que ocorreu</label><label><input name="q8" type="radio" value="2"/> Tratar impede qualquer erro de lógica</label><p class="feedback" hidden="" id="fb7-8"></p></fieldset><button type="submit">Corrigir missão</button> <button class="secondary reset" type="button">Refazer</button><p aria-live="polite" class="score" id="score7"></p></form><details><summary>Desafio de escrita de código</summary><p>Implemente uma classe Mochila com lista independente, método guardar e método primeiro. Evite IndexError quando vazia, retornando None. Teste a mochila vazia e preenchida.</p><textarea aria-label="Sua solução" id="write7" placeholder="Escreva sua solução…" spellcheck="false"></textarea><details><summary>Ver solução de referência testada</summary><pre>class Mochila:
+    def __init__(self):
+        self.itens = []
+
+    def guardar(self, item):
+        self.itens.append(item)
+
+    def primeiro(self):
+        if not self.itens:
+            return None
+        return self.itens[0]
+
+mochila = Mochila()
+assert mochila.primeiro() is None
+mochila.guardar("Poção")
+assert mochila.primeiro() == "Poção"
+assert Mochila().itens == []
+print(mochila.primeiro())
+</pre></details><p class="muted">O leitor não executa Python. O tratamento com try/except será estudado no capítulo 8.</p></details></div><button class="next" data-chapter="7">Concluir capítulo</button></section><section class="chapter" id="c8"><div class="chapterhead"><span class="eyebrow">Capítulo 8 · Abertura ilustrada · demais sequências em roteiro</span><h2>O colapso de Eldoria</h2></div><figure><img alt="A torre de sinalização na floresta; cristais apagados; Darius acende a lanterna; Kael e Lyra observam o vale escuro." aria-label="Ampliar: A torre de sinalização na floresta; cristais apagados; Darius acende a lanterna; Kael e Lyra observam o vale escuro." decoding="async" height="1312" loading="lazy" role="button" src="../imagens/cb151d99e4bd4af02089ca2700f366b54bfb6b05bd14a1e7bb3eb32c406dcb13.jpg" tabindex="0" width="1199"/><figcaption>01 · A torre apagada</figcaption></figure><div class="draft"><span class="eyebrow">01 · Complemento técnico da cena</span><h3>As luzes se apagam</h3><p>Os três seguem o mapa até uma torre de sinalização. Lá dentro, um painel deveria distribuir energia para os cristais que protegem a estrada. Nenhum está ativo. A interface tenta dividir 100 por zero e trava; a barreira se apaga.</p><p>— Não vou ficar parado esperando esse negócio reiniciar — diz Darius, acendendo uma lanterna.</p><p>— Primeiro vamos impedir que uma tentativa inválida derrube o resto do sistema — responde Ren.</p><pre>energia = 100 / 0  # ZeroDivisionError
+</pre></div><div class="draft"><span class="eyebrow">02 · Roteiro — arte pendente</span><h3>Uma falha não precisa derrubar tudo</h3><p>Lyra mostra como delimitar a operação que pode falhar. Ren digita:</p><pre>try:
+    energia = 100 / cristais
+except ZeroDivisionError:
+    print("Nenhum cristal ativo")
+</pre><p>Se a divisão falhar, o restante do bloco <code>try</code> não é executado. O <code>except</code> correspondente trata a exceção e o programa pode continuar depois do conjunto de blocos. Se não corresponder ao tipo, a exceção se propaga.</p><p>— Então posso colocar tudo num except? — pergunta Ren.</p><p>— Não. Capturar qualquer falha e ignorá-la esconderia defeitos. Capture os erros que você consegue tratar e mantenha o try pequeno.</p></div><div class="draft"><span class="eyebrow">03 · Roteiro — arte pendente</span><h3>A tentativa e o registro</h3><p>Ren quer ativar o campo somente quando o cálculo dá certo e registrar toda tentativa. Lyra aponta as duas tarefas no painel.</p><pre>try:
+    energia = 100 / cristais
+except ZeroDivisionError:
+    print("Sem energia distribuída")
+else:
+    print("Energia:", energia)
+finally:
+    print("Tentativa registrada")
+</pre><p><code>else</code> roda se o try terminar normalmente sem exceção; <code>finally</code> roda ao sair do conjunto, inclusive quando ocorre uma exceção ou um retorno. Uma exceção no else não é capturada pelo except anterior. Em programas reais, finally é útil para liberar recursos; não coloque return nele sem necessidade.</p><div class="relation"><strong>Dois caminhos do console</strong><div class="models"><div>cristais = 5<hr/>try → else → finally<br/>Energia: 20.0</div><div>cristais = 0<hr/>try → except → finally<br/>Nenhuma energia</div></div></div><aside aria-label="Dois caminhos, uma finalização" class="visual-note"><span class="eyebrow">Visão de desenvolvedor · diagrama</span><h4>Dois caminhos, uma finalização</h4><div class="visual-node"><code>try: energia = 100 / cristais</code></div><div class="visual-pair visual-arrow"><span>↙ sem exceção</span><span>↘ divisão por zero</span></div><div class="visual-pair"><div class="visual-node"><code>else</code><br/>5 cristais<br/>Energia: 20.0</div><div class="visual-node visual-error"><code>except ZeroDivisionError</code><br/>0 cristais<br/>Sem energia distribuída</div></div><div class="visual-arrow">↘   ↙</div><div class="visual-node"><code>finally</code><br/>Tentativa registrada</div><p>Uma exceção de outro tipo também executa o <code>finally</code> ao sair do bloco, mas não é tratada por esse <code>except</code>.</p></aside></div><div class="draft"><span class="eyebrow">04 · Roteiro — arte pendente</span><h3>Regras antes de cálculos</h3><p>Darius gira o seletor e o número cai para -1. O cálculo não lança erro, mas não faz sentido distribuir energia negativa.</p><p>— Agora o programa não reclama, mas o valor é impossível. — Ren já sabe reconhecer um erro de lógica.</p><pre>def distribuir_energia(quantidade):
+    if quantidade &lt;= 0:
+        raise ValueError("Ative pelo menos um cristal")
+    return 100 / quantidade
+</pre><p><code>raise</code> lança uma exceção intencionalmente. Quem chama pode tratá-la. <code>except ValueError as erro</code> guarda uma referência à exceção, permitindo ler a mensagem. Uma tupla de tipos no except permite tratar ambos de forma igual.</p></div><div class="draft"><span class="eyebrow">05 · Roteiro — arte pendente</span><h3>Uma luz fora do mapa</h3><p>Ren testa entradas válidas e inválidas. A barreira volta a funcionar apenas depois que Darius aciona cinco cristais físicos; tratar a exceção sozinho não conserta a energia.</p><p>Uma das luzes aponta para uma entrada de pedra na encosta. No registro aparece um nome: NULL.</p><p>— A mesma assinatura da floresta — diz Lyra. Darius guarda a carta. Os três seguem a luz.</p></div><div class="end"><span class="eyebrow">Revisão do capítulo 8</span><h3>Missão de revisão</h3><details><summary>Código Python completo · testado</summary><pre>def distribuir_energia(quantidade):
+    if type(quantidade) is not int:
+        raise TypeError("Quantidade deve ser inteira")
+    if quantidade &lt;= 0:
+        raise ValueError("Ative pelo menos um cristal")
+    return 100 / quantidade
+
+
+def ativar_barreira(texto):
+    try:
+        cristais = int(texto)
+        energia = distribuir_energia(cristais)
+    except (TypeError, ValueError) as erro:
+        print("Falha:", erro)
+        return None
+    else:
+        print("Energia:", energia)
+        return energia
+    finally:
+        print("Tentativa registrada")
+
+
+assert ativar_barreira("5") == 20
+assert ativar_barreira("0") is None
+assert ativar_barreira("abc") is None
+try:
+    distribuir_energia(2.5)
+except TypeError:
+    pass
+else:
+    raise AssertionError("Deveria rejeitar decimal")
+</pre><button class="copy" data-copy="8">Copiar código</button><h4>Saída verificada</h4><pre>Energia: 20.0
+Tentativa registrada
+Falha: Ative pelo menos um cristal
+Tentativa registrada
+Falha: invalid literal for int() with base 10: 'abc'
+Tentativa registrada
+</pre></details><form data-chapter="8" id="quiz8"><fieldset><legend>1. Qual bloco contém a operação que pode lançar exceção?</legend><label><input name="q0" type="radio" value="0"/> try</label><label><input name="q0" type="radio" value="1"/> else</label><label><input name="q0" type="radio" value="2"/> finally</label><p class="feedback" hidden="" id="fb8-0"></p></fieldset><fieldset><legend>2. Qual except corresponde a int("abc")?</legend><label><input name="q1" type="radio" value="0"/> except IndexError</label><label><input name="q1" type="radio" value="1"/> except ValueError</label><label><input name="q1" type="radio" value="2"/> except ZeroDivisionError</label><p class="feedback" hidden="" id="fb8-1"></p></fieldset><fieldset><legend>3. Se o try termina normalmente, qual bloco opcional executa antes de finally?</legend><label><input name="q2" type="radio" value="0"/> except</label><label><input name="q2" type="radio" value="1"/> raise</label><label><input name="q2" type="radio" value="2"/> else</label><p class="feedback" hidden="" id="fb8-2"></p></fieldset><fieldset><legend>4. O que acontece com finally quando ocorre return dentro de except?</legend><label><input name="q3" type="radio" value="0"/> Roda antes de sair da função</label><label><input name="q3" type="radio" value="1"/> Nunca roda</label><label><input name="q3" type="radio" value="2"/> Substitui obrigatoriamente o retorno</label><p class="feedback" hidden="" id="fb8-3"></p></fieldset><fieldset><legend>5. Para rejeitar um número negativo de cristais, qual instrução é adequada?</legend><label><input name="q4" type="radio" value="0"/> pass</label><label><input name="q4" type="radio" value="1"/> raise ValueError(...)</label><label><input name="q4" type="radio" value="2"/> print(100)</label><p class="feedback" hidden="" id="fb8-4"></p></fieldset><fieldset><legend>6. O que except ValueError as erro permite?</legend><label><input name="q5" type="radio" value="0"/> Acessar a exceção capturada</label><label><input name="q5" type="radio" value="1"/> Apagar a classe ValueError</label><label><input name="q5" type="radio" value="2"/> Impedir qualquer exceção</label><p class="feedback" hidden="" id="fb8-5"></p></fieldset><fieldset><legend>7. Se o try lança TypeError, mas só existe except ValueError, o que ocorre?</legend><label><input name="q6" type="radio" value="0"/> É sempre ignorado</label><label><input name="q6" type="radio" value="1"/> É convertido em ValueError</label><label><input name="q6" type="radio" value="2"/> Propaga-se depois do finally, se houver</label><p class="feedback" hidden="" id="fb8-6"></p></fieldset><fieldset><legend>8. Tratar uma divisão por zero reativa por si só os cristais?</legend><label><input name="q7" type="radio" value="0"/> Sim</label><label><input name="q7" type="radio" value="1"/> Não; é preciso corrigir a condição real</label><label><input name="q7" type="radio" value="2"/> Sempre, se houver finally</label><p class="feedback" hidden="" id="fb8-7"></p></fieldset><fieldset><legend>9. Por que evitar except genérico que apenas usa pass?</legend><label><input name="q8" type="radio" value="0"/> Pode ocultar falhas inesperadas</label><label><input name="q8" type="radio" value="1"/> É sintaxe inválida</label><label><input name="q8" type="radio" value="2"/> Faz o programa rodar duas vezes</label><p class="feedback" hidden="" id="fb8-8"></p></fieldset><button type="submit">Corrigir missão</button> <button class="secondary reset" type="button">Refazer</button><p aria-live="polite" class="score" id="score8"></p></form><details><summary>Desafio de escrita de código</summary><p>Implemente uma retirada de inventário por índice. Valide tipo e limites, lance exceções específicas e use try/except/else/finally para reportar o resultado. Não altere a lista quando a entrada for inválida.</p><textarea aria-label="Sua solução" id="write8" placeholder="Escreva sua solução…" spellcheck="false"></textarea><details><summary>Ver solução de referência testada</summary><pre>def retirar(itens, indice):
+    if type(indice) is not int:
+        raise TypeError("Índice deve ser inteiro")
+    if indice &lt; 0 or indice &gt;= len(itens):
+        raise IndexError("Posição inválida")
+    return itens.pop(indice)
+
+
+def tentar_retirar(itens, texto):
+    try:
+        item = retirar(itens, int(texto))
+    except (ValueError, TypeError, IndexError) as erro:
+        print("Falha:", erro)
+        return None
+    else:
+        print("Retirado:", item)
+        return item
+    finally:
+        print("Tentativa registrada")
+
+
+itens = ["Poção", "Espada"]
+assert tentar_retirar(itens, "abc") is None
+assert tentar_retirar(itens, "9") is None
+assert itens == ["Poção", "Espada"]
+assert tentar_retirar(itens, "0") == "Poção"
+assert itens == ["Espada"]
+</pre><h4>Saída verificada</h4><pre>Falha: invalid literal for int() with base 10: 'abc'
+Tentativa registrada
+Falha: Posição inválida
+Tentativa registrada
+Retirado: Poção
+Tentativa registrada
+</pre></details><p class="muted">O campo de resposta não executa Python.</p></details></div><button class="next" data-chapter="8">Concluir capítulo</button></section><section class="chapter" id="c9"><div class="chapterhead"><span class="eyebrow">Capítulo 9 · Abertura ilustrada · demais sequências em roteiro</span><h2>A masmorra esquecida</h2></div><figure><img alt="Kael, Lyra e Darius entram na masmorra, descobrem os nomes Luna, Mira e Theo na parede e um guardião de pedra desperta." aria-label="Ampliar: Kael, Lyra e Darius entram na masmorra, descobrem os nomes Luna, Mira e Theo na parede e um guardião de pedra desperta." decoding="async" height="1312" loading="lazy" role="button" src="../imagens/b8a225e97e37a8b733d1e57d20b9d86706be24b5ee8146a30df55be4eac18ca0.jpg" tabindex="0" width="1199"/><figcaption>01 · Três nomes riscados</figcaption></figure><div class="draft"><span class="eyebrow">01 · Continuação da cena em roteiro</span><h3>Três nomes riscados</h3><p>A porta da masmorra se abre com os cristais ativos. Na parede, Darius reconhece os três nomes da carta. Um guardião desperta. Kael tenta equipar a espada, mas o inventário ainda não conversa com o combate.</p><p>— Antes de mexer em mais arquivos, vou desenhar o sistema inteiro — diz Ren. Lyra fecha a janela de sugestões.</p></div><figure><img alt="Guardião de pedra iluminado por cristais na masmorra." aria-label="Ampliar: Guardião de pedra iluminado por cristais na masmorra." decoding="async" height="175" loading="lazy" role="button" src="../imagens/4152313750253ed3726a83300548f9a192c6176f5ca9bcd36c5042e469bfeef9.jpg" tabindex="0" width="355"/><figcaption>Ilustração complementar · O guardião da masmorra (recorte de arte conceitual)</figcaption></figure><div class="draft"><span class="eyebrow">02 · Roteiro — arte pendente</span><h3>Um mapa de responsabilidades</h3><p>Ren desenha quatro entidades: Personagem controla vida e combate; Espada fornece dano e gasta durabilidade; Inventario guarda referências; Pocao cura e registra consumo. Guilda mantém uma lista de aventureiros que já existem.</p><div class="relation"><div class="rel-line"><span>Guilda</span><b>◇ →</b><span>Personagem</span></div><div class="rel-line"><span>Personagem</span><b>◆ →</b><span>Inventario</span></div><div class="rel-line"><span>Personagem</span><b>→</b><span>Espada (opcional)</span></div><p>◇ agregação; ◆ composição no modelo escolhido; → associação. Uma referência não garante posse exclusiva.</p></div><p>— A espada pode existir fora do personagem, mas cada personagem começa com seu próprio inventário — explica Ren. Lyra concorda.</p></div><div class="draft"><span class="eyebrow">03 · Roteiro — arte pendente</span><h3>A arma certa</h3><p>Antes de equipar, Ren valida se a arma é uma Espada e se está no inventário. O método de combate pede à arma seu bônus, e ao alvo que controle o dano.</p><pre>def atacar(self, alvo):
+    if self.vida == 0 or alvo.vida == 0:
+        raise ValueError("Combatente derrotado")
+    bonus = self.arma.usar() if self.arma is not None else 0
+    return alvo.receber_dano(self.forca + bonus)
+</pre><p>O código pressupõe um alvo válido e valores iniciais não negativos. A espada gasta uma unidade de durabilidade por uso bem-sucedido; um ataque a alvo derrotado é rejeitado antes desse gasto. O modelo não implementa exclusividade de posse entre inventários.</p></div><div class="draft"><span class="eyebrow">04 · Roteiro — arte pendente</span><h3>O segundo golpe</h3><p>O guardião tem 55 de vida. Kael possui força 20, espada com bônus 15 e duas utilizações restantes. O primeiro ataque retira 35, o segundo retira apenas os 20 restantes.</p><div class="relation"><div class="models"><div>Guardião<hr/>55 → 20 → 0 HP</div><div>Espada<hr/>2 → 1 → 0 usos</div></div></div><p>Kael recupera seus 25 pontos de vida perdidos com uma poção de cura 50. Ao tentar usá-la outra vez, a regra lança ValueError. Ren trata a falha no ponto da chamada, sem alterar os atributos incorretamente.</p></div><div class="draft"><span class="eyebrow">05 · Roteiro — arte pendente</span><h3>O nome escondido</h3><p>O guardião desaparece e revela uma cela vazia. Os nomes dos desaparecidos estão registrados como removidos da equipe, mas seus objetos ainda podem estar referenciados em outro lugar. Darius encontra uma passagem.</p><p>— Remover um personagem de uma lista não é a mesma coisa que destruir o objeto — Ren diz. — Talvez ainda estejam aqui.</p><p>Do fundo da passagem, uma voz pergunta: — Quem autorizou vocês a modificar este mundo?</p></div><div class="end"><span class="eyebrow">Revisão do capítulo 9</span><h3>Missão de revisão</h3><details><summary>Código Python completo · testado</summary><pre>class Espada:
+    def __init__(self, nome, dano, durabilidade):
+        self.nome = nome
+        self.dano = dano
+        self.durabilidade = durabilidade
+
+    def usar(self):
+        if self.durabilidade &lt;= 0:
+            raise ValueError("Espada quebrada")
+        self.durabilidade -= 1
+        return self.dano
+
+
+class Inventario:
+    def __init__(self):
+        self.itens = []
+
+    def guardar(self, item):
+        self.itens.append(item)
+
+
+class Personagem:
+    def __init__(self, nome, vida, forca):
+        self.nome = nome
+        self.vida = vida
+        self.vida_maxima = vida
+        self.forca = forca
+        self.inventario = Inventario()
+        self.arma = None
+
+    def equipar(self, arma):
+        if not isinstance(arma, Espada):
+            raise TypeError("Arma inválida")
+        if arma not in self.inventario.itens:
+            raise ValueError("Arma fora do inventário")
+        self.arma = arma
+
+    def receber_dano(self, dano):
+        if dano &lt; 0:
+            raise ValueError("Dano negativo")
+        antes = self.vida
+        self.vida = max(0, antes - dano)
+        return antes - self.vida
+
+    def atacar(self, alvo):
+        if self.vida == 0 or alvo.vida == 0:
+            raise ValueError("Combatente derrotado")
+        bonus = self.arma.usar() if self.arma is not None else 0
+        return alvo.receber_dano(self.forca + bonus)
+
+
+class Pocao:
+    def __init__(self, cura):
+        self.cura = cura
+        self.usada = False
+
+    def usar(self, alvo):
+        if self.usada:
+            raise ValueError("Poção já utilizada")
+        if alvo.vida == 0:
+            raise ValueError("Poção não revive")
+        antes = alvo.vida
+        alvo.vida = min(alvo.vida_maxima, antes + self.cura)
+        self.usada = True
+        return alvo.vida - antes
+
+
+class Guilda:
+    def __init__(self, nome):
+        self.nome = nome
+        self.membros = []
+
+    def recrutar(self, pessoa):
+        if pessoa not in self.membros:
+            self.membros.append(pessoa)
+
+
+kael = Personagem("Kael", 100, 20)
+darius = Personagem("Darius", 150, 30)
+guarda = Personagem("Guardião", 55, 10)
+guilda = Guilda("Aurora")
+guilda.recrutar(kael)
+guilda.recrutar(darius)
+espada = Espada("Lâmina de Brom", 15, 2)
+kael.inventario.guardar(espada)
+kael.equipar(espada)
+assert kael.arma is espada
+assert darius.inventario.itens == []
+print("Equipe:", [p.nome for p in guilda.membros])
+print("Dano:", kael.atacar(guarda))
+print("Dano:", kael.atacar(guarda))
+assert guarda.vida == 0 and espada.durabilidade == 0
+kael.receber_dano(25)
+pocao = Pocao(50)
+kael.inventario.guardar(pocao)
+print("Cura:", pocao.usar(kael))
+try:
+    pocao.usar(kael)
+except ValueError as erro:
+    print("Falha:", erro)
+else:
+    raise AssertionError("Poção deveria ser consumida")
+assert kael.vida == 100
+</pre><button class="copy" data-copy="9">Copiar código</button><h4>Saída verificada</h4><pre>Equipe: ['Kael', 'Darius']
+Dano: 35
+Dano: 20
+Cura: 25
+Falha: Poção já utilizada
+</pre></details><form data-chapter="9" id="quiz9"><fieldset><legend>1. Qual classe controla a vida do alvo?</legend><label><input name="q0" type="radio" value="0"/> Espada</label><label><input name="q0" type="radio" value="1"/> Personagem</label><label><input name="q0" type="radio" value="2"/> Guilda</label><p class="feedback" hidden="" id="fb9-0"></p></fieldset><fieldset><legend>2. O que ocorre com a espada ao equipá-la?</legend><label><input name="q1" type="radio" value="0"/> É sempre duplicada</label><label><input name="q1" type="radio" value="1"/> Seu nome é convertido em inteiro</label><label><input name="q1" type="radio" value="2"/> O atributo arma recebe a mesma referência</label><p class="feedback" hidden="" id="fb9-1"></p></fieldset><fieldset><legend>3. Por que Inventario() é chamado dentro de __init__?</legend><label><input name="q2" type="radio" value="0"/> Para cada personagem ter sua própria instância</label><label><input name="q2" type="radio" value="1"/> Para compartilhar a lista com todos</label><label><input name="q2" type="radio" value="2"/> Para evitar qualquer método</label><p class="feedback" hidden="" id="fb9-2"></p></fieldset><fieldset><legend>4. Qual dano efetivo é retornado contra alvo com 20 HP e ataque 35?</legend><label><input name="q3" type="radio" value="0"/> 35</label><label><input name="q3" type="radio" value="1"/> 20</label><label><input name="q3" type="radio" value="2"/> -15</label><p class="feedback" hidden="" id="fb9-3"></p></fieldset><fieldset><legend>5. Uma espada com durabilidade zero pode ser usada neste modelo?</legend><label><input name="q4" type="radio" value="0"/> Sim</label><label><input name="q4" type="radio" value="1"/> Sim, desde que exista referência</label><label><input name="q4" type="radio" value="2"/> Não; usar lança ValueError</label><p class="feedback" hidden="" id="fb9-4"></p></fieldset><fieldset><legend>6. O que acontece ao tentar usar a mesma poção duas vezes?</legend><label><input name="q5" type="radio" value="0"/> Lança ValueError na segunda tentativa</label><label><input name="q5" type="radio" value="1"/> Reinicia a vida do jogador</label><label><input name="q5" type="radio" value="2"/> Cria nova poção</label><p class="feedback" hidden="" id="fb9-5"></p></fieldset><fieldset><legend>7. Guilda e seus membros independentes representam qual relação no modelo?</legend><label><input name="q6" type="radio" value="0"/> Composição obrigatória</label><label><input name="q6" type="radio" value="1"/> Agregação</label><label><input name="q6" type="radio" value="2"/> Herança</label><p class="feedback" hidden="" id="fb9-6"></p></fieldset><fieldset><legend>8. Por que tratar falhas na chamada do jogo?</legend><label><input name="q7" type="radio" value="0"/> Para ignorar qualquer erro</label><label><input name="q7" type="radio" value="1"/> Para esconder o traceback sempre</label><label><input name="q7" type="radio" value="2"/> Para decidir como responder sem destruir regras do domínio</label><p class="feedback" hidden="" id="fb9-7"></p></fieldset><button type="submit">Corrigir missão</button> <button class="secondary reset" type="button">Refazer</button><p aria-live="polite" class="score" id="score9"></p></form><details><summary>Desafio de escrita de código</summary><p>Crie Missao e Diario. Cada diário tem lista independente; concluir por índice marca a missão como concluída e retorna seu título. Uma posição inválida lança ValueError sem alterar as missões.</p><textarea aria-label="Sua solução" id="write9" placeholder="Escreva sua solução…" spellcheck="false"></textarea><details><summary>Ver solução de referência testada</summary><pre>class Missao:
+    def __init__(self, titulo):
+        self.titulo = titulo
+        self.concluida = False
+
+
+class Diario:
+    def __init__(self):
+        self.missoes = []
+
+    def registrar(self, missao):
+        self.missoes.append(missao)
+
+    def concluir(self, indice):
+        if type(indice) is not int or not 0 &lt;= indice &lt; len(self.missoes):
+            raise ValueError("Missão inexistente")
+        self.missoes[indice].concluida = True
+        return self.missoes[indice].titulo
+
+
+a = Diario()
+b = Diario()
+m = Missao("Encontrar os aventureiros")
+a.registrar(m)
+assert b.missoes == []
+try:
+    a.concluir(2)
+except ValueError:
+    assert not m.concluida
+print(a.concluir(0))
+assert m.concluida
+</pre><h4>Saída verificada</h4><pre>Encontrar os aventureiros
+</pre></details><p class="muted">O campo de resposta não executa Python.</p></details></div><button class="next" data-chapter="9">Concluir capítulo</button></section><section class="chapter" id="c10"><div class="chapterhead"><span class="eyebrow">Capítulo 10 · Arte parcial · resgate ilustrado · epílogo complementar</span><h2>Null</h2></div><figure><img alt="Retrato de uma figura encapuzada com olhos luminosos e fragmentos digitais." aria-label="Ampliar: Retrato de uma figura encapuzada com olhos luminosos e fragmentos digitais." decoding="async" height="215" loading="lazy" role="button" src="../imagens/a20aa5a2d86321a79d8ad10002be281baf5b3f0c67be442ccb4330e84ace398b.jpg" tabindex="0" width="243"/><figcaption>Ilustração complementar · Null, o guardião dos registros</figcaption></figure><div class="draft"><span class="eyebrow">01 · Roteiro — arte pendente</span><h3>O guardião dos registros</h3><p>A figura encapuzada finalmente se apresenta. Null não era um monstro convencional: era uma rotina de recuperação experimental que interpretava personagens sem registros válidos como dados descartáveis. Os módulos ausentes tornaram suas decisões incoerentes.</p><p>— Você não tem autorização — diz Null. — Nem sequer existia quando entrou.</p><p>Darius reconhece a voz de um dos aventureiros atrás do portal. Kael abre o console, sem levantar a espada.</p></div><div class="draft"><span class="eyebrow">02 · Roteiro — arte pendente</span><h3>O que realmente está faltando</h3><p>Ren encontra três registros desativados, ainda referenciados pelo portal. Ele precisa recuperar os registros, não criar aventureiros substitutos. A classe Registro guarda nome e estado; Portal guarda referências e verifica se todos estão ativos antes de abrir.</p><pre>registro = portal.registros[indice]
+registro.ativo = True
+</pre><p>Lyra recebe uma notificação: a cota de execução foi renovada. — Quer que eu termine?</p><p>Ren olha para os registros. — Espera. Acho que sei como fazer.</p><aside aria-label="O portal consulta os registros existentes" class="visual-note"><span class="eyebrow">Visão de desenvolvedor · diagrama</span><h4>O portal consulta os registros existentes</h4><div class="visual-node"><b>Portal</b> · lista de referências</div><div class="visual-arrow">↓   ↓   ↓</div><div class="visual-three"><div class="visual-node">Luna<br/><small>ativo = True</small></div><div class="visual-node">Mira<br/><small>ativo = True</small></div><div class="visual-node visual-error">Theo<br/><small>ativo = False</small></div></div><div class="visual-arrow">↓ validação</div><div class="visual-node visual-error">Portal fechado · falta recuperar Theo.</div><p>Depois de recuperar Theo, o portal só abre se os três registros esperados estiverem presentes, sem duplicatas e ativos. Não é necessário criar cópias dos aventureiros.</p></aside></div><div class="draft"><span class="eyebrow">03 · Roteiro — arte pendente</span><h3>O teste final</h3><p>Ren valida índices, trata conversões inválidas e registra cada tentativa. Ele testa entradas erradas antes de recuperar os três registros corretos. Em vez de alterar todas as regras de Null, corrige somente a operação de recuperação.</p><p>— E se algum registro estiver faltando de verdade? — pergunta Lyra.</p><p>— A abertura deve falhar. Não posso fingir que alguém foi recuperado.</p></div><figure><img alt="O portal abre, Darius reencontra Luna, Mira e Theo, e Null desaparece em fragmentos digitais." aria-label="Ampliar: O portal abre, Darius reencontra Luna, Mira e Theo, e Null desaparece em fragmentos digitais." decoding="async" height="1312" loading="lazy" role="button" src="../imagens/0b54263d6d6c8080d28329412dde7779df7c88a418dadbf27825928724be925b.jpg" tabindex="0" width="1199"/><figcaption>04 · O resgate dos aventureiros</figcaption></figure><div class="draft"><span class="eyebrow">05 · Epílogo — arte parcial</span><h3>O amanhecer</h3><p>Eldoria não está inteira, mas a estrada está segura.</p></div><figure><img alt="Ren sentado diante do computador ao amanhecer." aria-label="Ampliar: Ren sentado diante do computador ao amanhecer." decoding="async" height="315" loading="lazy" role="button" src="../imagens/b588842b8818ae0dff9d1510dd6ef714c89c8aaeedaafd4d6b99b066b04c899c.jpg" tabindex="0" width="295"/><figcaption>05 · Epílogo — de volta ao mundo real (quadro complementar)</figcaption></figure><div class="draft"><p>De volta ao quarto, Ren tira o visor. Abre o editor de um projeto web antigo. Lyra pergunta se ele quer que ela faça uma alteração.</p><p>— Me mostra por onde começar. O resto eu tento.</p><p><strong>Fim da temporada — A versão incompleta.</strong></p></div><div class="end"><span class="eyebrow">Revisão do capítulo 10</span><h3>Missão de revisão</h3><details><summary>Código Python completo · testado</summary><pre>class Registro:
+    def __init__(self, nome):
+        self.nome = nome
+        self.ativo = True
+
+
+class Portal:
+    def __init__(self):
+        self.registros = []
+        self.esperados = {"Luna", "Mira", "Theo"}
+        self.aberto = False
+
+    def adicionar(self, registro):
+        if not isinstance(registro, Registro):
+            raise TypeError("Registro inválido")
+        if registro not in self.registros:
+            self.registros.append(registro)
+
+    def recuperar(self, indice):
+        if type(indice) is not int or not 0 &lt;= indice &lt; len(self.registros):
+            raise ValueError("Registro inexistente")
+        registro = self.registros[indice]
+        registro.ativo = True
+        return registro.nome
+
+    def abrir(self):
+        nomes_ativos = {r.nome for r in self.registros if r.ativo}
+        if nomes_ativos != self.esperados or len(self.registros) != len(self.esperados):
+            raise ValueError("Ainda existem registros inacessíveis")
+        self.aberto = True
+        return True
+
+
+portal = Portal()
+for nome in ("Luna", "Mira", "Theo"):
+    r = Registro(nome)
+    r.ativo = False
+    portal.adicionar(r)
+
+for entrada in ("abc", "9", "0", "1", "2"):
+    try:
+        nome = portal.recuperar(int(entrada))
+    except (ValueError, TypeError) as erro:
+        print("Falha:", erro)
+    else:
+        print("Recuperado:", nome)
+    finally:
+        print("Tentativa encerrada")
+assert portal.abrir()
+print("Portal aberto:", portal.aberto)
+</pre><button class="copy" data-copy="10">Copiar código</button><h4>Saída verificada</h4><pre>Falha: invalid literal for int() with base 10: 'abc'
+Tentativa encerrada
+Falha: Registro inexistente
+Tentativa encerrada
+Recuperado: Luna
+Tentativa encerrada
+Recuperado: Mira
+Tentativa encerrada
+Recuperado: Theo
+Tentativa encerrada
+Portal aberto: True
+</pre></details><form data-chapter="10" id="quiz10"><fieldset><legend>1. Qual é a diferença entre classe e instância?</legend><label><input name="q0" type="radio" value="0"/> Classe define um modelo; instância é um objeto criado a partir dele</label><label><input name="q0" type="radio" value="1"/> Instância define a sintaxe de Python</label><label><input name="q0" type="radio" value="2"/> São sinônimos em todos os casos</label><p class="feedback" hidden="" id="fb10-0"></p></fieldset><fieldset><legend>2. Em self.nome = nome, o que é self.nome?</legend><label><input name="q1" type="radio" value="0"/> Um argumento da chamada</label><label><input name="q1" type="radio" value="1"/> Um atributo da instância</label><label><input name="q1" type="radio" value="2"/> Uma classe</label><p class="feedback" hidden="" id="fb10-1"></p></fieldset><fieldset><legend>3. Qual método especial inicializa uma nova instância?</legend><label><input name="q2" type="radio" value="0"/> __str__</label><label><input name="q2" type="radio" value="1"/> __eq__</label><label><input name="q2" type="radio" value="2"/> __init__</label><p class="feedback" hidden="" id="fb10-2"></p></fieldset><fieldset><legend>4. Qual é a saída de a is b quando b = a?</legend><label><input name="q3" type="radio" value="0"/> True</label><label><input name="q3" type="radio" value="1"/> False</label><label><input name="q3" type="radio" value="2"/> None</label><p class="feedback" hidden="" id="fb10-3"></p></fieldset><fieldset><legend>5. Duas instâncias distintas de uma classe sem __eq__ têm atributos iguais. a == b é necessariamente True?</legend><label><input name="q4" type="radio" value="0"/> Sim</label><label><input name="q4" type="radio" value="1"/> Não; a igualdade padrão é baseada na identidade</label><label><input name="q4" type="radio" value="2"/> Sim, se o nome for igual</label><p class="feedback" hidden="" id="fb10-4"></p></fieldset><fieldset><legend>6. Qual valor indica ausência de arma?</legend><label><input name="q5" type="radio" value="0"/> 0 obrigatoriamente</label><label><input name="q5" type="radio" value="1"/> "" obrigatoriamente</label><label><input name="q5" type="radio" value="2"/> None</label><p class="feedback" hidden="" id="fb10-5"></p></fieldset><fieldset><legend>7. Qual relação é representada por uma guilda que reúne personagens independentes?</legend><label><input name="q6" type="radio" value="0"/> Agregação</label><label><input name="q6" type="radio" value="1"/> Composição obrigatória</label><label><input name="q6" type="radio" value="2"/> Herança</label><p class="feedback" hidden="" id="fb10-6"></p></fieldset><fieldset><legend>8. Como evitar que todos os inventários compartilhem a mesma lista?</legend><label><input name="q7" type="radio" value="0"/> Definir itens = [] no corpo da classe</label><label><input name="q7" type="radio" value="1"/> Criar self.itens = [] dentro de __init__</label><label><input name="q7" type="radio" value="2"/> Usar uma variável global</label><p class="feedback" hidden="" id="fb10-7"></p></fieldset><fieldset><legend>9. Qual exceção int("x") gera?</legend><label><input name="q8" type="radio" value="0"/> TypeError</label><label><input name="q8" type="radio" value="1"/> IndexError</label><label><input name="q8" type="radio" value="2"/> ValueError</label><p class="feedback" hidden="" id="fb10-8"></p></fieldset><fieldset><legend>10. Quando else de try/except executa?</legend><label><input name="q9" type="radio" value="0"/> Quando try termina normalmente</label><label><input name="q9" type="radio" value="1"/> Quando há exceção capturada</label><label><input name="q9" type="radio" value="2"/> Sempre antes do try</label><p class="feedback" hidden="" id="fb10-9"></p></fieldset><fieldset><legend>11. Qual instrução sinaliza explicitamente uma regra inválida?</legend><label><input name="q10" type="radio" value="0"/> return 0 sempre</label><label><input name="q10" type="radio" value="1"/> raise ValueError(...)</label><label><input name="q10" type="radio" value="2"/> pass</label><p class="feedback" hidden="" id="fb10-10"></p></fieldset><fieldset><legend>12. O que finally garante no fluxo normal de exceções e retornos?</legend><label><input name="q11" type="radio" value="0"/> Que o código nunca falha</label><label><input name="q11" type="radio" value="1"/> Que toda exceção é tratada</label><label><input name="q11" type="radio" value="2"/> Que seu bloco é executado ao sair do conjunto</label><p class="feedback" hidden="" id="fb10-11"></p></fieldset><fieldset><legend>13. Um método imprime 10 e não tem return explícito. Qual valor a chamada devolve?</legend><label><input name="q12" type="radio" value="0"/> None</label><label><input name="q12" type="radio" value="1"/> 10</label><label><input name="q12" type="radio" value="2"/> True</label><p class="feedback" hidden="" id="fb10-12"></p></fieldset><fieldset><legend>14. Para recuperar um registro já existente, qual ação preserva sua identidade?</legend><label><input name="q13" type="radio" value="0"/> Criar outra instância com mesmo nome</label><label><input name="q13" type="radio" value="1"/> Alterar o atributo da instância existente</label><label><input name="q13" type="radio" value="2"/> Apagar toda a lista</label><p class="feedback" hidden="" id="fb10-13"></p></fieldset><fieldset><legend>15. Um programa retorna resultado errado sem lançar exceção. Qual diagnóstico?</legend><label><input name="q14" type="radio" value="0"/> Sempre SyntaxError</label><label><input name="q14" type="radio" value="1"/> Sempre TypeError</label><label><input name="q14" type="radio" value="2"/> Pode ser erro de lógica</label><p class="feedback" hidden="" id="fb10-14"></p></fieldset><button type="submit">Corrigir missão</button> <button class="secondary reset" type="button">Refazer</button><p aria-live="polite" class="score" id="score10"></p></form><details><summary>Desafio de escrita de código</summary><p>Crie dois jogadores com inventários independentes e implemente transferir(outro, indice), preservando a referência do item. Rejeite destinatário inválido e posição inválida antes de alterar as listas. Teste sucesso e falha.</p><textarea aria-label="Sua solução" id="write10" placeholder="Escreva sua solução…" spellcheck="false"></textarea><details><summary>Ver solução de referência testada</summary><pre>class Jogador:
+    def __init__(self, nome):
+        self.nome = nome
+        self.itens = []
+
+    def receber(self, item):
+        self.itens.append(item)
+
+    def transferir(self, outro, indice):
+        if not isinstance(outro, Jogador) or outro is self:
+            raise ValueError("Destinatário inválido")
+        if type(indice) is not int or not 0 &lt;= indice &lt; len(self.itens):
+            raise IndexError("Item inexistente")
+        item = self.itens.pop(indice)
+        outro.receber(item)
+        return item
+
+
+kael, darius = Jogador("Kael"), Jogador("Darius")
+espada = {"nome": "Brom", "durabilidade": 2}
+kael.receber(espada)
+try:
+    kael.transferir(darius, 5)
+except IndexError:
+    assert kael.itens == [espada] and darius.itens == []
+assert kael.transferir(darius, 0) is espada
+assert not kael.itens and darius.itens[0] is espada
+print(darius.itens[0]["nome"])
+</pre><h4>Saída verificada</h4><pre>Brom
+</pre></details><p class="muted">O campo de resposta não executa Python.</p></details></div><button class="next" data-chapter="10">Concluir capítulo</button></section><section aria-labelledby="game-title" class="game" id="eldoria-game">
+<div class="chapterhead"><span class="eyebrow">Experiência complementar · protótipo jogável</span><h2 id="game-title">Eldoria: jornada de Kael</h2></div>
+<p class="game-intro">Explore a jornada depois da leitura. Cada missão é liberada ao concluir o capítulo correspondente e as missões anteriores. Os cenários usam recortes das pranchas do mangá; os personagens e indicadores representam o estado da simulação em JavaScript, sem executar Python.</p>
+<div class="game-shell">
+<div class="game-top"><span class="eyebrow" id="g-area"></span><span class="tag" id="g-level"></span></div>
+<div aria-hidden="true" class="game-map" id="g-map"></div>
+<div class="game-stats"><div><small>Kael · vida</small><strong id="g-hp"></strong><div class="g-bar"><i id="g-hp-bar"></i></div></div><div><small>Força</small><strong id="g-force"></strong></div><div><small>Equipamento</small><strong id="g-weapon"></strong></div></div>
+<div class="game-stage"><div class="game-step" id="g-step"></div><h3 id="g-title"></h3><p id="g-story"></p><div class="game-detail" id="g-detail"></div><div class="game-actions" id="g-actions"></div><p aria-live="polite" class="game-message" id="g-message" role="status"></p></div>
+<div class="game-bottom"><strong>Mapa da jornada</strong><div class="game-route" id="g-route"></div><details><summary>Inventário e equipe</summary><p id="g-inventory"></p><p id="g-team"></p></details><details><summary>Registro de eventos</summary><ol id="g-log"></ol></details><div class="game-footer"><button class="secondary" id="g-read" type="button">Voltar à leitura</button><button class="secondary" id="g-reset" type="button">Reiniciar RPG</button></div><p class="muted" id="g-save"></p></div>
+</div>
+</section>
+</main><dialog aria-label="Ampliar prancha"><div class="controls"><button id="closeZoom">Fechar</button><button aria-label="Diminuir" id="zout">−</button><button aria-label="Aumentar" id="zin">+</button></div><div class="zoom-area"><img alt=""/></div></dialog><script>const Q=[[], [["Qual é a função de uma classe?", ["Representar um modelo de objetos", "Criar uma variável numérica", "Executar sempre um laço"], 0, "Uma classe define uma estrutura e seus comportamentos."], ["O que faz Personagem()?", ["Apaga a classe", "Cria uma instância", "Retorna o nome da classe"], 1, "A chamada da classe cria uma instância."], ["Qual é a saída de kael is darius após duas chamadas independentes?", ["True", "False", "None"], 1, "is compara identidade; são objetos distintos."], ["Por que usar pass em uma classe vazia?", ["Para repetir a classe", "Para excluir o objeto", "Para manter um bloco válido sem ação"], 2, "pass não executa nenhuma operação."], ["Por que kael.vida falha se ainda não definimos vida?", ["AttributeError: atributo ausente", "SyntaxError: a classe está vazia", "Porque atributos não existem em Python"], 0, "A instância existe, mas não possui esse atributo."]], [["Quando __init__ é chamado normalmente?", ["Ao importar qualquer módulo", "Durante a inicialização de uma instância", "Ao excluir a instância"], 1, "__init__ inicializa o objeto recém-criado."], ["O que self representa?", ["A instância atual", "A classe inteira", "Uma variável global"], 0, "self é a referência recebida pelo método de instância."], ["Em self.nome = nome, o nome à direita é...", ["Um atributo de classe", "O parâmetro recebido", "Um método"], 1, "O valor do parâmetro é armazenado no atributo do objeto."], ["Kael perde 10 HP de 100. Darius tinha 150. Quanto Darius tem?", ["140", "90", "150"], 2, "Alterar esse atributo inteiro de Kael não modifica Darius."], ["Se reino é definido no corpo da classe, ele é inicialmente...", ["Um atributo de classe", "Um atributo local de __init__", "Um argumento"], 0, "As instâncias podem encontrar esse atributo na classe, salvo se o ocultarem com atributo próprio."]], [["O que um método de instância representa?", ["Um comportamento do objeto", "Uma classe vazia", "Somente um número"], 0, "Métodos implementam comportamentos e podem acessar o estado."], ["Em kael.atacar(javali), quem é self?", ["javali", "kael", "Monstro"], 1, "O receptor da chamada é kael."], ["Na chamada kael.atacar(javali), javali é...", ["Um argumento", "O nome da classe", "Uma palavra reservada"], 0, "O argumento é recebido pelo parâmetro alvo."], ["Qual instrução devolve um valor reutilizável?", ["print", "pass", "return"], 2, "return devolve o valor e encerra a chamada."], ["Um monstro com 5 HP recebe ataque de força 20. Qual dano efetivo?", ["20", "5", "-15"], 1, "O método limita a vida a zero e retorna a diferença entre antes e depois."], ["Quem deve controlar a vida do monstro no modelo apresentado?", ["O atacante diretamente", "O próprio monstro", "A função print"], 1, "O método receber_dano concentra a responsabilidade no objeto alvo."]], [["Qual é o objetivo da abstração?", ["Copiar todos os detalhes de um objeto real", "Selecionar informações e comportamentos relevantes ao problema", "Eliminar todos os atributos"], 1, "O modelo depende do objetivo; detalhes irrelevantes podem ser omitidos."], ["Qual é um atributo útil para a espada no sistema de combate?", ["Dano", "Nome do programador", "Cor da janela do editor"], 0, "Dano é relevante para o combate."], ["Qual é um comportamento adequado da poção?", ["Cadastrar todos os jogadores", "Abrir o mapa da cidade", "Recuperar vida do alvo"], 2, "O comportamento corresponde à responsabilidade da entidade."], ["Por que Espada e Pocao podem ser classes distintas?", ["Porque possuem responsabilidades e dados específicos", "Porque Python não aceita classes com atributos semelhantes", "Porque objetos não podem interagir"], 0, "As duas entidades possuem características comuns, mas regras e ações diferentes."], ["A espada possui 100 de durabilidade e desgasta 10. Qual o novo valor?", ["100", "90", "110"], 1, "O método reduz a durabilidade em 10."], ["Kael possui 90 de 100 HP e usa uma poção de 50. Qual a cura efetiva?", ["50", "140", "10"], 2, "A vida máxima limita a recuperação a 10."]], [["O que fica armazenado em kael.arma após kael.arma = espada?", ["Uma cópia independente", "Uma referência ao mesmo objeto", "O nome da classe Espada"], 1, "A atribuição vincula o atributo ao objeto existente."], ["Se duas referências apontam à mesma espada e uma reduz a durabilidade, o que a outra observa?", ["A nova durabilidade", "Sempre o valor original", "Um objeto novo"], 0, "Ambas acessam o estado do mesmo objeto."], ["Qual operador compara identidade de objetos?", ["==", "is", "+="], 1, "is verifica se as referências designam o mesmo objeto."], ["Duas instâncias de Espada têm atributos idênticos, sem __eq__ personalizado. Qual é o resultado de espada1 == espada2?", ["True necessariamente", "False para essas instâncias distintas", "Uma exceção"], 1, "Por padrão, instâncias dessa classe usam igualdade baseada na identidade. == pode ter comportamento personalizado."], ["O que significa kael.arma = None?", ["O personagem não tem arma associada", "A espada foi necessariamente destruída", "A classe Espada foi apagada"], 0, "A referência do personagem foi removida; outros nomes podem continuar apontando ao objeto."], ["Ao substituir a arma de Kael, o objeto anterior...", ["É sempre destruído", "É automaticamente copiado", "Pode continuar existindo se outra referência o mantém acessível"], 2, "Reatribuir um atributo não modifica nem destrói necessariamente o objeto anterior."], ["Qual regra ainda falta para impedir que dois personagens equipem a mesma espada?", ["Uma regra explícita de posse ou transferência", "Trocar todos os nomes por números", "Usar print"], 0, "Referências por si só não garantem exclusividade."]], [["Qual estrutura armazena vários objetos em Guilda?", ["Uma lista", "Um número inteiro", "Uma string"], 0, "Uma lista pode guardar referências a diversos objetos."], ["O que acontece quando Darius é removido de guilda.membros?", ["O personagem é necessariamente destruído", "A guilda deixa de referenciá-lo na lista", "Todos os atributos de Darius são apagados"], 1, "Darius continua acessível pela variável darius."], ["Qual relação representa uma guilda com aventureiros que existem independentemente dela?", ["Agregação", "Herança obrigatória", "Composição obrigatória"], 0, "Agregação é uma relação todo–parte em que as partes têm existência independente."], ["No modelo em que cada personagem cria e possui seu próprio Inventario, qual relação foi escolhida?", ["Identidade", "Composição", "Igualdade"], 1, "A intenção de modelagem é de propriedade exclusiva; Python não impõe sozinho essa regra."], ["Por que self.itens = [] está dentro do __init__?", ["Para que cada inventário tenha sua própria lista", "Para tornar a lista global", "Para que todos usem a mesma lista"], 0, "Cada execução cria uma nova lista."], ["Qual é o risco de definir itens = [] diretamente na classe?", ["Não compila", "Listas deixam de aceitar objetos", "Instâncias podem compartilhar a mesma lista mutável"], 2, "Atributos mutáveis de classe podem ser compartilhados quando não substituídos na instância."], ["Se a guilda guarda kael em sua lista, alterar kael.vida é visível por meio dessa lista?", ["Não", "Sim, pois é o mesmo objeto", "Somente após recriar a guilda"], 1, "A lista armazena a referência, não uma cópia."], ["Qual é a diferença entre uma associação simples e agregação?", ["Agregação representa um todo e suas partes independentes", "Associação sempre destrói os objetos", "Não existe diferença de modelagem"], 0, "Agregação é uma forma de associação com semântica todo–parte."]], [["Qual trecho causa SyntaxError?", ["if vida > 0 sem os dois-pontos no final", "print(vida) com vida definida", "vida = 100"], 0, "A estrutura do if exige dois-pontos; o código não pode ser interpretado corretamente."], ["Qual exceção ocorre ao ler kael.vida_maxima quando o atributo não existe?", ["IndexError", "AttributeError", "ZeroDivisionError"], 1, "O objeto existe, mas a busca pelo atributo falhou."], ["Qual exceção ocorre em int(\"cem\")?", ["ValueError", "TypeError", "NameError"], 0, "O tipo str é aceito por int, mas o conteúdo não representa um inteiro."], ["Qual exceção ocorre em 100 + \"20\"?", ["SyntaxError", "TypeError", "IndexError"], 1, "A operação de soma não aceita esses tipos juntos."], ["Qual exceção ocorre em itens[0] quando itens é []?", ["AttributeError", "ValueError", "IndexError"], 2, "O índice zero não existe na lista vazia."], ["Qual exceção ocorre em 10 / 0?", ["ZeroDivisionError", "NameError", "SyntaxError"], 0, "A divisão por zero é inválida."], ["Uma poção deixa a vida em 130 quando o máximo é 100, sem lançar exceção. Qual o problema?", ["Erro de sintaxe", "Erro de lógica", "NameError"], 1, "O código executou, mas violou a regra do jogo."], ["Qual é a melhor primeira leitura de um traceback?", ["Apagar todas as classes", "Ler o tipo e a mensagem ao final, depois rastrear as chamadas", "Ignorar a mensagem e reiniciar"], 1, "A última linha identifica a exceção e a pilha ajuda a localizar sua origem."], ["Qual é a diferença entre prevenir e tratar uma exceção?", ["São sempre a mesma operação", "Prevenir valida antes; tratar responde a uma exceção que ocorreu", "Tratar impede qualquer erro de lógica"], 1, "Validação e tratamento podem se complementar; veremos try/except no próximo capítulo."]], [["Qual bloco contém a operação que pode lançar exceção?", ["try", "else", "finally"], 0, "try delimita o trecho protegido."], ["Qual except corresponde a int(\"abc\")?", ["except IndexError", "except ValueError", "except ZeroDivisionError"], 1, "A conversão de texto inválido em inteiro lança ValueError."], ["Se o try termina normalmente, qual bloco opcional executa antes de finally?", ["except", "raise", "else"], 2, "else só roda quando o try termina normalmente."], ["O que acontece com finally quando ocorre return dentro de except?", ["Roda antes de sair da função", "Nunca roda", "Substitui obrigatoriamente o retorno"], 0, "finally executa durante a saída."], ["Para rejeitar um número negativo de cristais, qual instrução é adequada?", ["pass", "raise ValueError(...)", "print(100)"], 1, "raise sinaliza a violação de uma regra."], ["O que except ValueError as erro permite?", ["Acessar a exceção capturada", "Apagar a classe ValueError", "Impedir qualquer exceção"], 0, "erro referencia a exceção, incluindo sua mensagem."], ["Se o try lança TypeError, mas só existe except ValueError, o que ocorre?", ["É sempre ignorado", "É convertido em ValueError", "Propaga-se depois do finally, se houver"], 2, "O manipulador não corresponde ao tipo lançado."], ["Tratar uma divisão por zero reativa por si só os cristais?", ["Sim", "Não; é preciso corrigir a condição real", "Sempre, se houver finally"], 1, "Tratar a falha não altera automaticamente o estado do mundo."], ["Por que evitar except genérico que apenas usa pass?", ["Pode ocultar falhas inesperadas", "É sintaxe inválida", "Faz o programa rodar duas vezes"], 0, "Erros importantes podem desaparecer sem diagnóstico."]], [["Qual classe controla a vida do alvo?", ["Espada", "Personagem", "Guilda"], 1, "receber_dano pertence ao alvo."], ["O que ocorre com a espada ao equipá-la?", ["É sempre duplicada", "Seu nome é convertido em inteiro", "O atributo arma recebe a mesma referência"], 2, "A atribuição não copia a espada."], ["Por que Inventario() é chamado dentro de __init__?", ["Para cada personagem ter sua própria instância", "Para compartilhar a lista com todos", "Para evitar qualquer método"], 0, "Cada personagem cria seu inventário."], ["Qual dano efetivo é retornado contra alvo com 20 HP e ataque 35?", ["35", "20", "-15"], 1, "A vida não pode cair abaixo de zero."], ["Uma espada com durabilidade zero pode ser usada neste modelo?", ["Sim", "Sim, desde que exista referência", "Não; usar lança ValueError"], 2, "A regra é implementada em Espada.usar."], ["O que acontece ao tentar usar a mesma poção duas vezes?", ["Lança ValueError na segunda tentativa", "Reinicia a vida do jogador", "Cria nova poção"], 0, "O atributo usada representa seu estado."], ["Guilda e seus membros independentes representam qual relação no modelo?", ["Composição obrigatória", "Agregação", "Herança"], 1, "Os membros existem independentemente da guilda."], ["Por que tratar falhas na chamada do jogo?", ["Para ignorar qualquer erro", "Para esconder o traceback sempre", "Para decidir como responder sem destruir regras do domínio"], 2, "O método sinaliza a falha; a interface pode reportá-la."]], [["Qual é a diferença entre classe e instância?", ["Classe define um modelo; instância é um objeto criado a partir dele", "Instância define a sintaxe de Python", "São sinônimos em todos os casos"], 0, "Classe e objeto possuem papéis distintos."], ["Em self.nome = nome, o que é self.nome?", ["Um argumento da chamada", "Um atributo da instância", "Uma classe"], 1, "O valor é associado à instância."], ["Qual método especial inicializa uma nova instância?", ["__str__", "__eq__", "__init__"], 2, "__init__ configura a instância criada."], ["Qual é a saída de a is b quando b = a?", ["True", "False", "None"], 0, "Ambos os nomes referenciam o mesmo objeto."], ["Duas instâncias distintas de uma classe sem __eq__ têm atributos iguais. a == b é necessariamente True?", ["Sim", "Não; a igualdade padrão é baseada na identidade", "Sim, se o nome for igual"], 1, "A comparação pode ser personalizada, mas não é automática por atributos."], ["Qual valor indica ausência de arma?", ["0 obrigatoriamente", "\"\" obrigatoriamente", "None"], 2, "None é o valor usado neste modelo para ausência."], ["Qual relação é representada por uma guilda que reúne personagens independentes?", ["Agregação", "Composição obrigatória", "Herança"], 0, "Os integrantes podem existir sem a guilda."], ["Como evitar que todos os inventários compartilhem a mesma lista?", ["Definir itens = [] no corpo da classe", "Criar self.itens = [] dentro de __init__", "Usar uma variável global"], 1, "A lista é criada para cada instância."], ["Qual exceção int(\"x\") gera?", ["TypeError", "IndexError", "ValueError"], 2, "A string tem formato incompatível com inteiro."], ["Quando else de try/except executa?", ["Quando try termina normalmente", "Quando há exceção capturada", "Sempre antes do try"], 0, "else corresponde ao caminho de sucesso."], ["Qual instrução sinaliza explicitamente uma regra inválida?", ["return 0 sempre", "raise ValueError(...)", "pass"], 1, "raise lança uma exceção."], ["O que finally garante no fluxo normal de exceções e retornos?", ["Que o código nunca falha", "Que toda exceção é tratada", "Que seu bloco é executado ao sair do conjunto"], 2, "O bloco é executado inclusive durante propagação e retorno."], ["Um método imprime 10 e não tem return explícito. Qual valor a chamada devolve?", ["None", "10", "True"], 0, "print exibe; o retorno implícito é None."], ["Para recuperar um registro já existente, qual ação preserva sua identidade?", ["Criar outra instância com mesmo nome", "Alterar o atributo da instância existente", "Apagar toda a lista"], 1, "A alteração é visível por outras referências ao registro."], ["Um programa retorna resultado errado sem lançar exceção. Qual diagnóstico?", ["Sempre SyntaxError", "Sempre TypeError", "Pode ser erro de lógica"], 2, "Testes são necessários para verificar regras do domínio."]]], C=["class Personagem:\n    pass\n\nkael = Personagem()\ndarius = Personagem()\nprint(kael is darius)\ntry:\n    print(kael.vida)\nexcept AttributeError as erro:\n    print(type(erro).__name__)\n", "class Personagem:\n    reino = \"Eldoria\"\n\n    def __init__(self, nome, vida, forca):\n        self.nome = nome\n        self.vida = vida\n        self.forca = forca\n\nkael = Personagem(\"Kael\", 100, 20)\ndarius = Personagem(\"Darius\", 150, 30)\nkael.vida -= 10\nprint(kael.vida, darius.vida)\nPersonagem.reino = \"Valoria\"\nkael.reino = \"Eldoria\"\nprint(kael.reino, darius.reino)\n", "class Personagem:\n    def __init__(self, nome, vida, forca):\n        self.nome = nome\n        self.vida = vida\n        self.forca = forca\n\n    def atacar(self, alvo):\n        return alvo.receber_dano(self.forca)\n\nclass Monstro:\n    def __init__(self, nome, vida):\n        self.nome = nome\n        self.vida = vida\n\n    def receber_dano(self, dano):\n        anterior = self.vida\n        self.vida = max(0, self.vida - dano)\n        return anterior - self.vida\n\nkael = Personagem(\"Kael\", 90, 20)\njavali = Monstro(\"Javali\", 45)\nfor _ in range(4):\n    print(kael.atacar(javali), javali.vida)\n", "class Espada:\n    def __init__(self, nome, dano, durabilidade):\n        self.nome = nome\n        self.dano = dano\n        self.durabilidade = durabilidade\n\n    def desgastar(self, quantidade):\n        self.durabilidade = max(0, self.durabilidade - quantidade)\n\nclass Pocao:\n    def __init__(self, nome, cura):\n        self.nome = nome\n        self.cura = cura\n\n    def usar(self, alvo):\n        antes = alvo.vida\n        alvo.vida = min(alvo.vida_maxima, antes + self.cura)\n        return alvo.vida - antes\n\nclass Personagem:\n    def __init__(self, nome, vida, forca):\n        self.nome = nome\n        self.vida = vida\n        self.vida_maxima = vida\n        self.forca = forca\n\n    def atacar(self, alvo):\n        return alvo.receber_dano(self.forca)\n\nespada = Espada(\"Espada de ferro\", 30, 100)\npocao = Pocao(\"Pocao de cura\", 50)\nkael = Personagem(\"Kael\", 100, 20)\nkael.vida = 90\nespada.desgastar(10)\nprint(espada.nome, espada.durabilidade)\nprint(pocao.usar(kael), kael.vida)\nassert espada.durabilidade == 90\nassert kael.vida == 100\n", "class Espada:\n    def __init__(self, nome, dano, durabilidade):\n        self.nome = nome\n        self.dano = dano\n        self.durabilidade = durabilidade\n\n    def desgastar(self, quantidade):\n        self.durabilidade = max(0, self.durabilidade - quantidade)\n\nclass Personagem:\n    def __init__(self, nome, vida, forca):\n        self.nome = nome\n        self.vida = vida\n        self.vida_maxima = vida\n        self.forca = forca\n        self.arma = None\n\n    def equipar(self, arma):\n        self.arma = arma\n\n    def desequipar(self):\n        anterior = self.arma\n        self.arma = None\n        return anterior\n\n    def atacar(self, alvo):\n        dano = self.forca\n        if self.arma is not None and self.arma.durabilidade > 0:\n            dano += self.arma.dano\n            self.arma.desgastar(1)\n        return alvo.receber_dano(dano)\n\nespada = Espada(\"Espada de Brom\", 30, 100)\nkael = Personagem(\"Kael\", 100, 20)\ndarius = Personagem(\"Darius\", 150, 30)\nkael.equipar(espada)\nprint(kael.arma is espada)\n# Teste de compartilhamento, não regra de posse do RPG.\ndarius.equipar(espada)\ndarius.arma.desgastar(10)\nprint(kael.arma.durabilidade, espada.durabilidade)\noutra = Espada(\"Espada de Brom\", 30, 90)\nprint(espada is outra, espada == outra)\nprint(kael.desequipar() is espada, kael.arma)\nprint(darius.arma is espada)\nassert espada.durabilidade == 90\nassert kael.arma is None\nassert darius.arma is espada\nkael.equipar(outra)\nassert kael.arma is outra and darius.arma is espada\n", "class Espada:\n    def __init__(self, nome, dano, durabilidade):\n        self.nome = nome\n        self.dano = dano\n        self.durabilidade = durabilidade\n\nclass Inventario:\n    def __init__(self):\n        self.itens = []\n\n    def guardar(self, item):\n        self.itens.append(item)\n\n    def retirar(self, item):\n        if item in self.itens:\n            self.itens.remove(item)\n            return item\n        return None\n\nclass Personagem:\n    def __init__(self, nome, vida, forca):\n        self.nome = nome\n        self.vida = vida\n        self.vida_maxima = vida\n        self.forca = forca\n        self.arma = None\n        self.inventario = Inventario()\n\n    def equipar(self, arma):\n        self.arma = arma\n\n    def desequipar(self):\n        anterior = self.arma\n        self.arma = None\n        return anterior\n\nclass Guilda:\n    def __init__(self, nome):\n        self.nome = nome\n        self.membros = []\n\n    def recrutar(self, personagem):\n        if personagem not in self.membros:\n            self.membros.append(personagem)\n\n    def dispensar(self, personagem):\n        if personagem in self.membros:\n            self.membros.remove(personagem)\n\n    def listar(self):\n        return [p.nome for p in self.membros]\n\nkael = Personagem(\"Kael\", 100, 20)\ndarius = Personagem(\"Darius\", 150, 30)\nespada = Espada(\"Espada de Brom\", 30, 100)\nkael.inventario.guardar(espada)\nassert kael.inventario.itens[0] is espada\nassert darius.inventario.itens == []\nassert kael.inventario is not darius.inventario\n\nguilda = Guilda(\"Aurora\")\nguilda.recrutar(kael)\nguilda.recrutar(darius)\nguilda.recrutar(kael)\nprint(guilda.listar())\nguilda.dispensar(darius)\nprint(guilda.listar())\nprint(darius.nome, darius.vida)\nprint(len(kael.inventario.itens), len(darius.inventario.itens))\nassert guilda.membros == [kael]\nassert darius.vida == 150\nassert kael.inventario.retirar(espada) is espada\nassert kael.inventario.retirar(espada) is None\n", "class Personagem:\n    def __init__(self, nome, vida):\n        self.nome = nome\n        self.vida = vida\n        self.vida_maxima = vida\n\nclass Pocao:\n    def __init__(self, cura):\n        self.cura = cura\n\n    def usar(self, alvo):\n        antes = alvo.vida\n        alvo.vida = min(alvo.vida_maxima, antes + self.cura)\n        return alvo.vida - antes\n\nkael = Personagem(\"Kael\", 100)\nkael.vida = 80\npocao = Pocao(50)\nprint(pocao.usar(kael))\nprint(kael.vida)\nassert kael.vida == 100\nassert pocao.usar(kael) == 0\n", "def distribuir_energia(quantidade):\n    if type(quantidade) is not int:\n        raise TypeError(\"Quantidade deve ser inteira\")\n    if quantidade <= 0:\n        raise ValueError(\"Ative pelo menos um cristal\")\n    return 100 / quantidade\n\n\ndef ativar_barreira(texto):\n    try:\n        cristais = int(texto)\n        energia = distribuir_energia(cristais)\n    except (TypeError, ValueError) as erro:\n        print(\"Falha:\", erro)\n        return None\n    else:\n        print(\"Energia:\", energia)\n        return energia\n    finally:\n        print(\"Tentativa registrada\")\n\n\nassert ativar_barreira(\"5\") == 20\nassert ativar_barreira(\"0\") is None\nassert ativar_barreira(\"abc\") is None\ntry:\n    distribuir_energia(2.5)\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"Deveria rejeitar decimal\")\n", "class Espada:\n    def __init__(self, nome, dano, durabilidade):\n        self.nome = nome\n        self.dano = dano\n        self.durabilidade = durabilidade\n\n    def usar(self):\n        if self.durabilidade <= 0:\n            raise ValueError(\"Espada quebrada\")\n        self.durabilidade -= 1\n        return self.dano\n\n\nclass Inventario:\n    def __init__(self):\n        self.itens = []\n\n    def guardar(self, item):\n        self.itens.append(item)\n\n\nclass Personagem:\n    def __init__(self, nome, vida, forca):\n        self.nome = nome\n        self.vida = vida\n        self.vida_maxima = vida\n        self.forca = forca\n        self.inventario = Inventario()\n        self.arma = None\n\n    def equipar(self, arma):\n        if not isinstance(arma, Espada):\n            raise TypeError(\"Arma inválida\")\n        if arma not in self.inventario.itens:\n            raise ValueError(\"Arma fora do inventário\")\n        self.arma = arma\n\n    def receber_dano(self, dano):\n        if dano < 0:\n            raise ValueError(\"Dano negativo\")\n        antes = self.vida\n        self.vida = max(0, antes - dano)\n        return antes - self.vida\n\n    def atacar(self, alvo):\n        if self.vida == 0 or alvo.vida == 0:\n            raise ValueError(\"Combatente derrotado\")\n        bonus = self.arma.usar() if self.arma is not None else 0\n        return alvo.receber_dano(self.forca + bonus)\n\n\nclass Pocao:\n    def __init__(self, cura):\n        self.cura = cura\n        self.usada = False\n\n    def usar(self, alvo):\n        if self.usada:\n            raise ValueError(\"Poção já utilizada\")\n        if alvo.vida == 0:\n            raise ValueError(\"Poção não revive\")\n        antes = alvo.vida\n        alvo.vida = min(alvo.vida_maxima, antes + self.cura)\n        self.usada = True\n        return alvo.vida - antes\n\n\nclass Guilda:\n    def __init__(self, nome):\n        self.nome = nome\n        self.membros = []\n\n    def recrutar(self, pessoa):\n        if pessoa not in self.membros:\n            self.membros.append(pessoa)\n\n\nkael = Personagem(\"Kael\", 100, 20)\ndarius = Personagem(\"Darius\", 150, 30)\nguarda = Personagem(\"Guardião\", 55, 10)\nguilda = Guilda(\"Aurora\")\nguilda.recrutar(kael)\nguilda.recrutar(darius)\nespada = Espada(\"Lâmina de Brom\", 15, 2)\nkael.inventario.guardar(espada)\nkael.equipar(espada)\nassert kael.arma is espada\nassert darius.inventario.itens == []\nprint(\"Equipe:\", [p.nome for p in guilda.membros])\nprint(\"Dano:\", kael.atacar(guarda))\nprint(\"Dano:\", kael.atacar(guarda))\nassert guarda.vida == 0 and espada.durabilidade == 0\nkael.receber_dano(25)\npocao = Pocao(50)\nkael.inventario.guardar(pocao)\nprint(\"Cura:\", pocao.usar(kael))\ntry:\n    pocao.usar(kael)\nexcept ValueError as erro:\n    print(\"Falha:\", erro)\nelse:\n    raise AssertionError(\"Poção deveria ser consumida\")\nassert kael.vida == 100\n", "class Registro:\n    def __init__(self, nome):\n        self.nome = nome\n        self.ativo = True\n\n\nclass Portal:\n    def __init__(self):\n        self.registros = []\n        self.aberto = False\n\n    def adicionar(self, registro):\n        if not isinstance(registro, Registro):\n            raise TypeError(\"Registro inválido\")\n        if registro not in self.registros:\n            self.registros.append(registro)\n\n    def recuperar(self, indice):\n        if type(indice) is not int or not 0 <= indice < len(self.registros):\n            raise ValueError(\"Registro inexistente\")\n        registro = self.registros[indice]\n        registro.ativo = True\n        return registro.nome\n\n    def abrir(self):\n        if not self.registros or not all(r.ativo for r in self.registros):\n            raise ValueError(\"Ainda existem registros inacessíveis\")\n        self.aberto = True\n        return True\n\n\nportal = Portal()\nfor nome in (\"Luna\", \"Mira\", \"Theo\"):\n    r = Registro(nome)\n    r.ativo = False\n    portal.adicionar(r)\n\nfor entrada in (\"abc\", \"9\", \"0\", \"1\", \"2\"):\n    try:\n        nome = portal.recuperar(int(entrada))\n    except (ValueError, TypeError) as erro:\n        print(\"Falha:\", erro)\n    else:\n        print(\"Recuperado:\", nome)\n    finally:\n        print(\"Tentativa encerrada\")\nassert portal.abrir()\nprint(\"Portal aberto:\", portal.aberto)\n"]; const key='eldoria-v2';let state={done:[],answers:{},writing:{},scroll:0};try{const old=JSON.parse(localStorage.getItem(key)||'null');if(old)state={...state,...old}}catch(e){}function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}}function progress(){document.querySelector('#progressText').textContent=state.done.length+'/11 concluídos';document.querySelector('.progress i').style.width=(state.done.length/11*100)+'%';document.querySelectorAll('.next').forEach(b=>{let i=+b.dataset.chapter;if(state.done.includes(i))b.textContent=i<10?'Concluído · avançar':'Capítulo concluído'})}const nav=document.querySelector('#nav');nav.onchange=()=>document.getElementById(nav.value).scrollIntoView();document.querySelectorAll('.next').forEach(b=>b.onclick=()=>{let i=+b.dataset.chapter;if(!state.done.includes(i))state.done.push(i);save();progress();if(i<10){nav.value='c'+(i+1);document.getElementById(nav.value).scrollIntoView()}});for(let i=1;i<=10;i++){let f=document.querySelector('#quiz'+i),w=document.querySelector('#write'+i);let a=state.answers[i]||{};Object.entries(a).forEach(([j,v])=>{let el=f.querySelector('input[name=q'+j+'][value="'+v+'"]');if(el)el.checked=true});w.value=state.writing[i]||'';w.oninput=()=>{state.writing[i]=w.value;save()};f.onchange=()=>{state.answers[i]=Object.fromEntries([...new FormData(f)].map(([k,v])=>[k.slice(1),+v]));save();document.querySelector('#score'+i).textContent='';f.querySelectorAll('.feedback').forEach(x=>x.hidden=true)};f.onsubmit=e=>{e.preventDefault();let d=new FormData(f);if(Q[i].some((q,j)=>!d.has('q'+j))){document.querySelector('#score'+i).textContent='Responda todas as questões antes de corrigir.';return}let n=0;Q[i].forEach((q,j)=>{let ok=+d.get('q'+j)===q[2];n+=+ok;let fb=document.querySelector('#fb'+i+'-'+j);fb.hidden=false;fb.className='feedback '+(ok?'ok':'bad');fb.textContent=(ok?'Correto. ':'Resposta: '+q[1][q[2]]+'. ')+q[3]});document.querySelector('#score'+i).textContent=n+' / '+Q[i].length+' acertos';};f.querySelector('.reset').onclick=()=>{f.reset();delete state.answers[i];save();f.querySelectorAll('.feedback').forEach(x=>x.hidden=true);document.querySelector('#score'+i).textContent=''}}document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{let t=b.closest('details').querySelector('pre').textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch(e){let x=document.createElement('textarea');x.value=t;document.body.append(x);x.select();let ok=document.execCommand('copy');x.remove();b.textContent=ok?'Copiado':'Selecione o código manualmente'}});const dlg=document.querySelector('dialog'),zi=dlg.querySelector('img');let scale=1;function zoom(){zi.style.width=(scale*100)+'%'}document.querySelectorAll('figure img').forEach(im=>{function open(){zi.src=im.src;zi.alt=im.alt;scale=1;zoom();if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')}im.onclick=open;im.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}});document.querySelector('#zin').onclick=()=>{scale=Math.min(3,scale+.5);zoom()};document.querySelector('#zout').onclick=()=>{scale=Math.max(1,scale-.5);zoom()};document.querySelector('#closeZoom').onclick=()=>{dlg.close?dlg.close():dlg.removeAttribute('open')};let timer;window.addEventListener('scroll',()=>{clearTimeout(timer);timer=setTimeout(()=>{state.scroll=scrollY;save();let cur=[...document.querySelectorAll('.chapter')].filter(x=>x.getBoundingClientRect().top<160).pop();if(cur)nav.value=cur.id},200)},{passive:true});window.addEventListener('load',()=>{if(state.scroll)window.scrollTo({top:state.scroll,behavior:'instant'})});progress();
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id), GKEY='eldoria-rpg-v1';
+const fresh=()=>({stage:1,avatar:false,named:false,hp:0,force:0,enemy:45,items:false,weapon:false,team:false,diagnosed:false,barrier:false,boss:55,durability:0,potion:true,records:[false,false,false],log:[]});
+let g=fresh(), stored=true;try{const v=JSON.parse(localStorage.getItem(GKEY)||'null');if(v&&Number.isInteger(v.stage)&&v.stage>=1&&v.stage<=11&&Array.isArray(v.log)&&Array.isArray(v.records)&&v.records.length===3)g={...g,...v}}catch(e){stored=false}
+const chapters=['Avatar','Identidade','Combate','Ferraria','Espada','Guilda','Floresta','Barreira','Masmorra','Portal'];
+const areas=['Salão de recuperação','Portão de Eldoria','Mercado central','Ferraria de Brom','Ferraria de Brom','Guilda Aurora','Trilha da floresta','Torre dos cristais','Masmorra esquecida','Portal de Null','Eldoria restaurada'];
+const log=t=>{g.log.unshift(t);g.log=g.log.slice(0,18);$('g-message').textContent=t};
+const persist=()=>{try{localStorage.setItem(GKEY,JSON.stringify(g));stored=true}catch(e){stored=false}};
+const advance=t=>{g.stage++;log(t);persist();render()};
+const action=(title,fn,secondary=false)=>{let b=document.createElement('button');b.type='button';b.textContent=title;if(secondary)b.className='secondary';b.onclick=()=>{fn();persist();render()};$('g-actions').append(b)};
+const concept=(t,d)=>{$('g-title').textContent=t;$('g-story').textContent=d};
+const detail=t=>$('g-detail').textContent=t;
+function goChapter(n){nav.value='c'+n;document.getElementById(nav.value).scrollIntoView()}
+function unlocked(){return state.done.includes(g.stage)}
+const missionArt=["../imagens/5478130477975b5e7dbc71fe1628c6fec104d5beafd7c88e607790a2c84be88d.jpg","../imagens/e41035a8f621211d33aad5a00c2e12256f477dd225a7f03a064b7f767b779931.jpg","../imagens/9ccbc77ec3afa3de874c844e741886467bf3d7311a67ddfb75ef0eb2edc3d347.jpg","../imagens/e45c45d89651b3763b1d4d2ccc952a2f5d0eb37124e73f2e093e8b3f332ce0b3.jpg","../imagens/3458fbd0f03209d8ca2ca01f7cf0201cc064a0a68cca64a591cca9c76a8a8408.jpg","../imagens/aa78d608a9dfe647ca0e7ac1cb2c0546103cf17c88a2bedecac7e6bcf6cc7628.jpg","../imagens/254741f5f4214b7a04e48db0e1baeb2f418d5bbdd64c5f26aef418aff264c0c2.jpg","../imagens/7e3ab34415924999f4a6ca5fa202d09939536290c0dd1e31a00a98a605ba2bb4.jpg","../imagens/ba5325e32f8c1a831090576fa49eacff46c0757fcf989682b18431a5a94036fa.jpg","../imagens/49c8b58f58e0b2d2a2bd8fa372bb99731185158a1b85463c31573925e97a6d4b.jpg","../imagens/5478130477975b5e7dbc71fe1628c6fec104d5beafd7c88e607790a2c84be88d.jpg"];
+function map(){let n=g.stage;let city=n<=6, forest=n===7, tower=n===8, cave=n===9||n===10;let background=city?`<path d="M0 125L75 52 140 125 220 38 310 125 395 63 520 125V210H0Z" fill="#35483b"/><path d="M0 170H520V210H0Z" fill="#202e25"/><g fill="#566351" stroke="#839078" stroke-width="1.2"><path d="M25 160V97L65 68 105 97V160Z"/><path d="M150 160V74H183V45H212V74H245V160Z"/><path d="M289 160V91L333 58 377 91V160Z"/><path d="M425 160V101L465 74 505 101V160Z"/></g><g fill="#e6c98d"><rect x="57" y="116" width="12" height="17"/><rect x="193" y="90" width="9" height="15"/><rect x="328" y="105" width="10" height="17"/><rect x="461" y="119" width="10" height="17"/></g>`:forest?`<g fill="#344b39">${[15,75,135,310,375,450,490].map((x,i)=>`<path d="M${x} 150l35 -100 35 100h-27v35h-16v-35Z"/>`).join('')}</g><path d="M190 220L245 110 285 110 340 220Z" fill="#716d52"/>`:tower?`<path d="M0 200L140 88 255 180 390 55 520 180V220H0Z" fill="#344b39"/><path d="M205 190V68L260 30 315 68V190Z" fill="#536255" stroke="#a4b59a"/><path d="M260 72l22 37-22 37-22-37Z" fill="${g.barrier?'#d8c293':'#71827b'}"/>`:cave?`<path d="M0 0H520V220H0Z" fill="#222923"/><path d="M0 0L100 0 120 54 60 88 85 160 0 220ZM520 0L420 0 400 54 460 88 435 160 520 220Z" fill="#3c473c"/><path d="M206 155V83Q260 20 314 83V155Z" fill="#111b17" stroke="#a5936c" stroke-width="4"/><path d="M225 145V91Q260 49 295 91V145Z" fill="${n===10?'#4b604c':'#29372b'}"/>`:`<path d="M0 150L120 70 220 160 390 50 520 145V220H0Z" fill="#3d5942"/>`;
+let foe=n===3||n===9, life=n===3?g.enemy:g.boss;let player=g.avatar?`<g transform="translate(150 166)" stroke="#d9dccb" stroke-width="2"><circle cy="-31" r="11" fill="#a7a89b"/><path d="M-12 -20L12 -20 18 12H-18Z" fill="#222a24"/><path d="M-10 -18L0 -11L10 -18L8 3H-8Z" fill="#778076"/><path d="M-15 -17L-8 -20 -6 -11 -17 -7Z M15 -17L8 -20 6 -11 17 -7Z" fill="#a8ada1"/><path d="M-8 2H8" stroke="#d8c293"/><path d="M-11 -34Q-9 -47 0 -43L11 -36 6 -35 4 -30 -1 -36 -8 -29Z" fill="#242a26" stroke="#242a26"/><path d="M-8 11L-10 27M8 11L10 27"/><path d="M12 -13L28 -3"/>${g.weapon?'<path d="M28 -3L45 -27" stroke="#e8d6a4" stroke-width="4"/>':''}</g>`:`<g transform="translate(150 166)" fill="none" stroke="#b9bba7" stroke-dasharray="4 4" opacity=".7"><circle cy="-31" r="11"/><path d="M-12 -20L12 -20 18 12H-18Z"/></g>`;
+$('g-map').innerHTML=`<svg viewBox="0 0 520 220" xmlns="http://www.w3.org/2000/svg"><rect width="520" height="220" fill="#17251e"/><circle cx="410" cy="35" r="22" fill="#c7b47d" opacity=".7"/>${background}<image href="${missionArt[n-1]}" x="0" y="0" width="520" height="190" preserveAspectRatio="xMidYMid slice" opacity=".85"/><rect width="520" height="190" fill="#101813" opacity=".27"/><path d="M0 189Q260 169 520 189V220H0Z" fill="#27342a" stroke="#697b60" stroke-width="1.2"/><ellipse cx="150" cy="193" rx="24" ry="5" fill="#141d17"/>${player}<g transform="translate(111 115)" fill="#e8d5a3"><path d="M0 0Q-35 -24 -21 7L0 12Q35 -24 21 7L0 0Z" opacity=".75"/><circle r="5"/><path d="M-3 5L3 5 6 15H-6Z"/></g>${foe&&life>0?`<g transform="translate(370 164)" fill="#796453" stroke="#e0cda5" stroke-width="1.5"><ellipse rx="25" ry="18"/><path d="M-22 -9L-30 -22 -9 -15M22 -9L30 -22 9 -15"/><path d="M-15 12v15M15 12v15"/><circle cx="-9" cy="-3" r="2"/><circle cx="9" cy="-3" r="2"/></g><rect x="340" y="127" width="60" height="5" rx="2" fill="#503c34"/><rect x="340" y="127" width="${60*life/(n===3?45:55)}" height="5" rx="2" fill="#d19878"/>`:''}${g.team&&n>=6?'<g transform="translate(205 166)" stroke="#bfc6b5" stroke-width="2"><circle cy="-31" r="11" fill="#d6c7a5"/><path d="M-12 -20L12 -20 18 12H-18Z" fill="#56604f"/><path d="M-8 11L-10 27M8 11L10 27"/></g>':''}</svg>`;
+}
+function render(){let n=g.stage;$('g-area').textContent=areas[n-1];$('g-level').textContent=n===11?'Jornada concluída':`Missão ${n}/10`;$('g-hp').textContent=g.named?`${g.hp}/100`:'—';$('g-hp-bar').style.width=g.hp+'%';$('g-force').textContent=g.named?g.force:'—';$('g-weapon').textContent=g.weapon?`Brom${n>=9?' · '+g.durability+' usos':''}`:'Nenhuma';$('g-step').textContent=n===11?'Fim da aventura':`Capítulo ${n} · ${chapters[n-1]}`;$('g-actions').replaceChildren();$('g-route').replaceChildren();for(let i=1;i<=10;i++){let d=document.createElement('span');d.className='game-node'+(i<n?' done':i===n?' active':'');d.textContent=(i<n?'✓ ':i===n?'◆ ':'')+i;d.title=chapters[i-1];$('g-route').append(d)}$('g-inventory').textContent=g.items?`Espada de Brom · Poção ${g.potion?'disponível':'consumida'}`:'Inventário vazio';$('g-team').textContent=g.team?'Equipe Aurora: Kael e Darius. Lyra acompanha como assistente.':'Kael e Lyra';$('g-log').replaceChildren();for(let t of g.log){let li=document.createElement('li');li.textContent=t;$('g-log').append(li)}$('g-save').textContent=stored?'Progresso do RPG salvo neste navegador, quando o armazenamento local é permitido.':'Armazenamento indisponível; o progresso fica apenas nesta sessão.';map();
+if(n<=10&&!unlocked()){concept('Missão bloqueada','Conclua a leitura do capítulo '+n+' para desbloquear esta missão.');detail('A leitura e o RPG são independentes; você pode voltar ao mangá a qualquer momento.');action('Ir ao capítulo '+n,()=>goChapter(n));return}
+switch(n){
+case 1:concept('Um herói que não existe','Lyra encontra um modelo vazio no ambiente de recuperação. Crie uma instância para materializar Kael.');detail('class Personagem:\n    pass\n\nkael = Personagem()');action('Criar Kael',()=>{g.avatar=true;advance('Instância criada. Kael ganhou um corpo.')});break;
+case 2:concept('Registro de aventureiro','O guarda precisa de um nome e dos atributos iniciais.');detail('kael = Personagem("Kael", 100, 20)');action('Inicializar atributos',()=>{g.named=true;g.hp=100;g.force=20;advance('Nome, vida e força registrados.')});break;
+case 3:concept('O javali do mercado','Aplique o método atacar até derrotar o javali. A vida não pode ficar negativa.');detail(`Javali: ${g.enemy}/45 HP\nkael.atacar(javali)\nDano efetivo = min(força, vida restante)`);action('Atacar',()=>{let d=Math.min(g.force,g.enemy);g.enemy-=d;if(!g.enemy)advance(`Dano: ${d}. Javali derrotado.`);else{g.hp=Math.max(1,g.hp-5);log(`Dano: ${d}. Kael sofreu 5 de dano.`)}});break;
+case 4:concept('Na bancada de Brom','Modele a espada e a poção separadamente, de acordo com os dados relevantes.');detail('Espada: nome, dano, durabilidade\nPocao: cura\nCada entidade possui seu próprio estado.');action('Criar os dois objetos',()=>{g.items=true;g.durability=2;advance('Espada e poção criadas.')});break;
+case 5:concept('A espada de Brom','O item existe. Falta associá-lo ao personagem.');detail('kael.arma = espada\nkael.arma is espada → True');action('Equipar espada',()=>{g.weapon=true;advance('A referência da espada foi associada a Kael.')});break;
+case 6:concept('Equipe Aurora','Darius aceita participar da busca. Uma lista de referências reúne os aventureiros.');detail('guilda.recrutar(kael)\nguilda.recrutar(darius)\nCada personagem conserva seu inventário.');action('Registrar equipe',()=>{g.team=true;advance('Equipe Aurora registrada.')});break;
+case 7:concept('Algo está errado','O módulo antigo não possui vida_maxima. A poção não consegue calcular o limite de cura.');detail(g.diagnosed?'AttributeError identificado.\nCorrija o atributo antes de tentar novamente.':"AttributeError: 'Personagem' object has no attribute 'vida_maxima'");if(!g.diagnosed)action('Inspecionar console',()=>{g.diagnosed=true;log('Lyra: o atributo está ausente.')});else action('Inicializar vida_maxima',()=>{advance('Atributo corrigido. A equipe segue até a torre.')});break;
+case 8:concept('A torre dos cristais','Teste entradas inválidas ou restaure a barreira com cinco cristais. Uma falha tratada não encerra a missão.');detail('try: energia = distribuir_energia(cristais)\nexcept ValueError: ...\nfinally: registrar_tentativa()');action('Testar 0 cristais',()=>log('ValueError tratada: ative pelo menos um cristal. Tentativa registrada.'),true);action('Ativar 5 cristais',()=>{g.barrier=true;advance('Energia: 20.0 por cristal. Tentativa registrada.')});break;
+case 9:concept('O guardião da masmorra','Combine equipamento, combate e cura. O dano efetivo respeita a vida restante e a espada tem dois usos.');detail(`Guardião: ${g.boss}/55 HP\nEspada: ${g.durability} usos\nPoção: ${g.potion?'disponível':'consumida'}`);action('Atacar guardião',()=>{if(g.durability<=0){log('ValueError tratada: espada quebrada.');return}g.durability--;let d=Math.min(g.boss,g.force+15);g.boss-=d;if(!g.boss){advance(`Dano efetivo: ${d}. Guardião derrotado.`)}else{g.hp=Math.max(1,g.hp-25);log(`Dano: ${d}. Kael sofreu 25 de dano.`)}});if(g.potion)action('Usar poção',()=>{let d=Math.min(50,100-g.hp);g.hp+=d;g.potion=false;log(`Cura efetiva: ${d}. Poção consumida.`)},true);break;
+case 10:concept('Null e os registros','Recupere os três aventureiros. O portal só abre quando todos os registros estiverem ativos.');detail(g.records.map((v,i)=>`${i} · ${['Luna','Mira','Theo'][i]} — ${v?'ativo':'inacessível'}`).join('\n'));g.records.forEach((v,i)=>{if(!v)action('Recuperar '+['Luna','Mira','Theo'][i],()=>{g.records[i]=true;log('Registro recuperado sem criar outra instância.')})});action('Testar índice inválido',()=>log('ValueError tratada: registro inexistente.'),true);action('Abrir portal',()=>{if(!g.records.every(Boolean)){log('ValueError tratada: ainda há registros inacessíveis.');return}advance('Portal aberto. Aventureiros recuperados.')});break;
+case 11:concept('Eldoria restaurada','Ren concluiu a jornada. Lyra sorri: desta vez, ele não precisou delegar tudo.');detail('10 missões concluídas.\nVolte ao mangá para revisar ou reinicie apenas o RPG.');break;
+}}
+$('g-read').onclick=()=>goChapter(Math.min(g.stage,10));$('g-reset').onclick=()=>{if(confirm('Reiniciar apenas o RPG? O mangá e os exercícios serão preservados.')){g=fresh();persist();$('g-message').textContent='Jornada reiniciada.';render()}};$('game-jump').onclick=()=>{render();$('eldoria-game').scrollIntoView()};document.querySelectorAll('.next').forEach(b=>b.addEventListener('click',render));render();
+})();
+</script></body></html>

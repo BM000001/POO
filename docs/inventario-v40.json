@@ -1,0 +1,459 @@
+{
+  "baseline": "V40",
+  "source_sha256": "94a4d0994f27dbe1a9627e2b34b94a3d7ed038e15b474b2c9f3714ca5156c051",
+  "chapters": [
+    {
+      "id": "c0",
+      "title": "O barato saiu caro",
+      "images": 11,
+      "pre": 0
+    },
+    {
+      "id": "c1",
+      "title": "Um herói que não existe",
+      "images": 6,
+      "pre": 7
+    },
+    {
+      "id": "c2",
+      "title": "Quem sou eu?",
+      "images": 4,
+      "pre": 3
+    },
+    {
+      "id": "c3",
+      "title": "O primeiro combate",
+      "images": 6,
+      "pre": 3
+    },
+    {
+      "id": "c4",
+      "title": "Além dos portões",
+      "images": 5,
+      "pre": 4
+    },
+    {
+      "id": "c5",
+      "title": "A espada de Brom",
+      "images": 4,
+      "pre": 8
+    },
+    {
+      "id": "c6",
+      "title": "A guilda dos aventureiros",
+      "images": 3,
+      "pre": 6
+    },
+    {
+      "id": "c7",
+      "title": "Algo está errado",
+      "images": 1,
+      "pre": 13
+    },
+    {
+      "id": "c8",
+      "title": "O colapso de Eldoria",
+      "images": 3,
+      "pre": 8
+    },
+    {
+      "id": "c9",
+      "title": "A masmorra esquecida",
+      "images": 2,
+      "pre": 5
+    },
+    {
+      "id": "c10",
+      "title": "Null",
+      "images": 3,
+      "pre": 5
+    }
+  ],
+  "images": [
+    {
+      "path": "assets/manga/prancha-001.jpg",
+      "mime": "image/jpeg",
+      "bytes": 66931,
+      "sha256": "28c39f8d1273a89f52a34c7790564147e319be4725bf3feab6a20788b0c132f2",
+      "chapter": "c0",
+      "alt": "O último projeto do dia"
+    },
+    {
+      "path": "assets/manga/prancha-002.jpg",
+      "mime": "image/jpeg",
+      "bytes": 73454,
+      "sha256": "424421a69db2a15321fc386fed280073857fad9da017884707a9b58557cd2ee6",
+      "chapter": "c0",
+      "alt": "A escolha de Ren"
+    },
+    {
+      "path": "assets/manga/prancha-003.jpg",
+      "mime": "image/jpeg",
+      "bytes": 70597,
+      "sha256": "e9a7ce2209d996c80f0fa23b312922163d10f45cde28f36a0c874a6c4f14efea",
+      "chapter": "c0",
+      "alt": "Instalação e arquivos ausentes"
+    },
+    {
+      "path": "assets/manga/prancha-004.jpg",
+      "mime": "image/jpeg",
+      "bytes": 58400,
+      "sha256": "a83af0544876ee0daee2d397d291a6be6dd2f444f46cdb973a1ac4dfd6b864f8",
+      "chapter": "c0",
+      "alt": "A conexão"
+    },
+    {
+      "path": "assets/manga/prancha-005.jpg",
+      "mime": "image/jpeg",
+      "bytes": 38704,
+      "sha256": "04e0934a08d89ba6402dadd5889d9b4515653ddeae6c72cd2128872530d92b84",
+      "chapter": "c0",
+      "alt": "Carregamento e travessia"
+    },
+    {
+      "path": "assets/manga/prancha-006.jpg",
+      "mime": "image/jpeg",
+      "bytes": 283402,
+      "sha256": "65132b667639e69b404226d18341ca0272e558e985f6558fea744d64d6f24618",
+      "chapter": "c0",
+      "alt": "Primeira visão de Eldoria"
+    },
+    {
+      "path": "assets/manga/prancha-007.jpg",
+      "mime": "image/jpeg",
+      "bytes": 88215,
+      "sha256": "cd6485175390edfcc08da70b09f6ce7f25d717118df044e097d5a4aa6095af00",
+      "chapter": "c0",
+      "alt": "Sem corpo: tentativa de interação"
+    },
+    {
+      "path": "assets/manga/prancha-008.jpg",
+      "mime": "image/jpeg",
+      "bytes": 121293,
+      "sha256": "19433a1e5428cb94e7d6741c4c637273f97d382f44404b98d4c83714e2b84c65",
+      "chapter": "c0",
+      "alt": "Uma cidade que não o reconhece"
+    },
+    {
+      "path": "assets/manga/prancha-009.jpg",
+      "mime": "image/jpeg",
+      "bytes": 107928,
+      "sha256": "2ffa4b90c702d5d58bb51bd8d3f550135e0a828f26edb8b1f0a172e6372520fc",
+      "chapter": "c0",
+      "alt": "O diagnóstico do jogo"
+    },
+    {
+      "path": "assets/manga/prancha-010.jpg",
+      "mime": "image/jpeg",
+      "bytes": 167770,
+      "sha256": "cd934506cee4c9b34f29d52b4452a2c9bfb582654633ac54e5248ca587d522d6",
+      "chapter": "c0",
+      "alt": "Suporte de recuperação e limite de Lyra"
+    },
+    {
+      "path": "assets/manga/prancha-011.jpg",
+      "mime": "image/jpeg",
+      "bytes": 191119,
+      "sha256": "cdc8278570f5dcb11118853e5197236d006e04c4620ebd1df1e7363f1cc52d19",
+      "chapter": "c0",
+      "alt": "Lyra abre o editor de recuperação"
+    },
+    {
+      "path": "assets/manga/prancha-012.jpg",
+      "mime": "image/jpeg",
+      "bytes": 583529,
+      "sha256": "02d8a83359202fca6d8d465693bc30e731945f6642aee88152f8f9c38f64666a",
+      "chapter": "c1",
+      "alt": "Lyra observa as variáveis nome, vida e forca no editor de recuperação; Ren ainda não possui corpo."
+    },
+    {
+      "path": "assets/manga/prancha-013.jpg",
+      "mime": "image/jpeg",
+      "bytes": 302425,
+      "sha256": "a5a13c0fed733e7d1fcf249b93d3a3956cb3a0005459a73157bb1c8db3435e47",
+      "chapter": "c1",
+      "alt": "Lyra apresenta o modelo vazio e a definição da classe Personagem"
+    },
+    {
+      "path": "assets/manga/prancha-014.jpg",
+      "mime": "image/jpeg",
+      "bytes": 621343,
+      "sha256": "d0cac86321f2c24e07d43e4312b256e4ce5a610b5b9525ce7eff5769331e4cc0",
+      "chapter": "c1",
+      "alt": "Kael se materializa em quatro quadros, com Lyra em forma de fada humanoide"
+    },
+    {
+      "path": "assets/manga/prancha-015.jpg",
+      "mime": "image/jpeg",
+      "bytes": 602281,
+      "sha256": "8e3c2e60c368dfb5d0ecf9ca46e66397dc7992037feda2e78c6b8e6510721a79",
+      "chapter": "c1",
+      "alt": "Kael e Darius são instâncias distintas da classe Personagem; o console mostra False."
+    },
+    {
+      "path": "assets/manga/prancha-016.jpg",
+      "mime": "image/jpeg",
+      "bytes": 440217,
+      "sha256": "4c9472b22e0e7fb092602fcb7338224da699a9f131c81fb11826961c4fc3a0dd",
+      "chapter": "c1",
+      "alt": "Kael consulta a vida e encontra AttributeError; Lyra ri da reação"
+    },
+    {
+      "path": "assets/manga/prancha-017.jpg",
+      "mime": "image/jpeg",
+      "bytes": 508897,
+      "sha256": "7dc968c7227951054126f8ba8f98e786c5e65318e793dfcce8d85fe7047c5a28",
+      "chapter": "c1",
+      "alt": "Kael e Lyra conversam na praça enquanto uma silhueta distante sofre uma breve distorção digital."
+    },
+    {
+      "path": "assets/manga/prancha-018.jpg",
+      "mime": "image/jpeg",
+      "bytes": 576277,
+      "sha256": "bb05d125082a66c397f7ef967ea6b309386571984a106885be7ba2de3c84c925",
+      "chapter": "c2",
+      "alt": "O guarda e a pedra de identificação"
+    },
+    {
+      "path": "assets/manga/prancha-019.jpg",
+      "mime": "image/jpeg",
+      "bytes": 872212,
+      "sha256": "03be40d65c81d62a08e6fc2e2037993d75bbc3db86607abcccd4c5d4bcc4c274",
+      "chapter": "c2",
+      "alt": "Inicialização e self"
+    },
+    {
+      "path": "assets/manga/prancha-020.jpg",
+      "mime": "image/jpeg",
+      "bytes": 795758,
+      "sha256": "97aa3b76dc4e435f603a0d6f8495e12d717e06d2bfbcba55d6379b0819e353d8",
+      "chapter": "c2",
+      "alt": "Atributos de classe e de instância"
+    },
+    {
+      "path": "assets/manga/prancha-021.jpg",
+      "mime": "image/jpeg",
+      "bytes": 824058,
+      "sha256": "7f075d024e4e398b14bf7f85c8b00970d4b86d664728d1c6cedd2dee6c339694",
+      "chapter": "c2",
+      "alt": "Os portões de Eldoria"
+    },
+    {
+      "path": "assets/manga/prancha-022.jpg",
+      "mime": "image/jpeg",
+      "bytes": 951728,
+      "sha256": "093ef09eee077850ae66b0089741d272b11f6b9f7363192e1651317e54de6fef",
+      "chapter": "c3",
+      "alt": "A perseguição"
+    },
+    {
+      "path": "assets/manga/prancha-023.jpg",
+      "mime": "image/jpeg",
+      "bytes": 782734,
+      "sha256": "fb190b949e2532ee68852c4ab5a266a71dea44bcf9da64c1fb72de4796273d2a",
+      "chapter": "c3",
+      "alt": "O método de ataque"
+    },
+    {
+      "path": "assets/manga/prancha-024.jpg",
+      "mime": "image/jpeg",
+      "bytes": 800632,
+      "sha256": "b7d83ebb9ecf2504da5ce9c3b469301ca9439f4dcd8783934d3ba0d1faca0895",
+      "chapter": "c3",
+      "alt": "O primeiro golpe"
+    },
+    {
+      "path": "assets/manga/prancha-025.jpg",
+      "mime": "image/jpeg",
+      "bytes": 727882,
+      "sha256": "bbd66e8d0cadb2e0c472d232887dc67cc94dd9fc33a9a4ce198a6c452d4e888c",
+      "chapter": "c3",
+      "alt": "Vida negativa"
+    },
+    {
+      "path": "assets/manga/prancha-026.jpg",
+      "mime": "image/jpeg",
+      "bytes": 727213,
+      "sha256": "a8ef29ffcbb56b22f3462565087c344a667c4cdcdd6e76ec08ae23e246faa709",
+      "chapter": "c3",
+      "alt": "Responsabilidades e retorno"
+    },
+    {
+      "path": "assets/manga/prancha-027.jpg",
+      "mime": "image/jpeg",
+      "bytes": 753188,
+      "sha256": "1aa33a20b0ace46dadf51f9a9f109b82cccd324b649c49c4d0f4faf5a28762a6",
+      "chapter": "c3",
+      "alt": "Recompensa e mistério"
+    },
+    {
+      "path": "assets/manga/prancha-028.jpg",
+      "mime": "image/jpeg",
+      "bytes": 939309,
+      "sha256": "578aafedc400393d86df9e619ce1af9994b0c63f0e791a10c1c44b8b948754cf",
+      "chapter": "c4",
+      "alt": "A recompensa e o caminho para Brom"
+    },
+    {
+      "path": "assets/manga/prancha-029.jpg",
+      "mime": "image/jpeg",
+      "bytes": 773671,
+      "sha256": "eae054bf651c00beae5cbaa026220f68d424ea9674d0e03339d7c72e5b590e94",
+      "chapter": "c4",
+      "alt": "Na ferraria, Brom apresenta uma espada e uma poção; Lyra explica que elas têm funções diferentes."
+    },
+    {
+      "path": "assets/manga/prancha-030.jpg",
+      "mime": "image/jpeg",
+      "bytes": 875670,
+      "sha256": "0b99e11bc1bf0a17925ce896fe593292a6ca8875614a7a27af022c3338b25ddd",
+      "chapter": "c4",
+      "alt": "Brom mostra a espada ornamentada. Kael pergunta se precisa modelar cada detalhe, e Lyra explica que abstração é escolher os detalhes relevantes."
+    },
+    {
+      "path": "assets/manga/prancha-031.jpg",
+      "mime": "image/jpeg",
+      "bytes": 415465,
+      "sha256": "7e38a2928c570d3e880bcc0f98776f1c9450ccc1ec299988fc65a018e5ac4fcb",
+      "chapter": "c4",
+      "alt": "Brom apresenta uma espada e uma poção, explicando que cada instância possui seus próprios valores."
+    },
+    {
+      "path": "assets/manga/prancha-032.jpg",
+      "mime": "image/jpeg",
+      "bytes": 483050,
+      "sha256": "add3b46b4dd9bd54099b9faee59b5441a30d4f15509affef7348b9b4013ad3ca",
+      "chapter": "c4",
+      "alt": "Brom oferece a espada a Kael; ela cai e Lyra explica que falta ligar os objetos."
+    },
+    {
+      "path": "assets/manga/prancha-033.jpg",
+      "mime": "image/jpeg",
+      "bytes": 551013,
+      "sha256": "00fefb4214c563daad24e928c6a3f1a279f984f4aa53c6aa62a2d47a7f8257c3",
+      "chapter": "c5",
+      "alt": "Kael recolhe a espada e Lyra identifica a referência ausente"
+    },
+    {
+      "path": "assets/manga/prancha-034.jpg",
+      "mime": "image/jpeg",
+      "bytes": 85927,
+      "sha256": "a5c82a56f960b1ed91453104fa5c4b9e5c6a281bc69a0670e948bd06243224f1",
+      "chapter": "c5",
+      "alt": "Kael segura a espada enquanto o editor mostra a atribuição da referência kael.arma = espada"
+    },
+    {
+      "path": "assets/manga/prancha-035.jpg",
+      "mime": "image/jpeg",
+      "bytes": 620031,
+      "sha256": "1c72f3a6ea9e83181abdbd7a5c4fc0075d4e6aa6f56a4527143761453eca129a",
+      "chapter": "c5",
+      "alt": "Darius pega a espada emprestada, testa no cepo e devolve a mesma lâmina marcada. Lyra explica que é a mesma espada."
+    },
+    {
+      "path": "assets/manga/prancha-036.jpg",
+      "mime": "image/jpeg",
+      "bytes": 64141,
+      "sha256": "459c0ca60c162d5f180c48c355182634dfa9e2a96db0e102273a0c2107ef2c89",
+      "chapter": "c5",
+      "alt": "Kael pergunta como representar um personagem sem arma. Lyra explica que None indica ausência de objeto."
+    },
+    {
+      "path": "assets/manga/prancha-037.jpg",
+      "mime": "image/jpeg",
+      "bytes": 529622,
+      "sha256": "18e743819e9e2fe44b7c1c6fa86781d47c30294b70c495f475312efed0ade235",
+      "chapter": "c6",
+      "alt": "Darius mostra a carta e convida Kael e Lyra para a guilda"
+    },
+    {
+      "path": "assets/manga/prancha-038.jpg",
+      "mime": "image/jpeg",
+      "bytes": 607446,
+      "sha256": "595b3b7c8e01a746bf96f8ae1fe6518c0784df4d8bbcdfd1b35724ff54330598",
+      "chapter": "c6",
+      "alt": "Kael coloca a espada na mochila; Darius vê a mesma arma em sua mochila; Lyra identifica a lista compartilhada."
+    },
+    {
+      "path": "assets/manga/prancha-039.jpg",
+      "mime": "image/jpeg",
+      "bytes": 573730,
+      "sha256": "b09ff7f7a3ab8e3883bb2909e87004736138132fb92f0d7897b57bb3f898c748",
+      "chapter": "c6",
+      "alt": "Kael segura a espada enquanto Darius encontra apenas seus próprios pertences. Lyra explica que cada mochila tem sua própria lista."
+    },
+    {
+      "path": "assets/manga/prancha-040.jpg",
+      "mime": "image/jpeg",
+      "bytes": 695956,
+      "sha256": "2df521337822e673d8ce0cd5ce386a546129638893bdc05734dad9ae36c9165e",
+      "chapter": "c7",
+      "alt": "Darius encontra a mochila; Kael tenta usar uma poção e recebe AttributeError; Lyra aponta o console."
+    },
+    {
+      "path": "assets/manga/prancha-041.jpg",
+      "mime": "image/jpeg",
+      "bytes": 599729,
+      "sha256": "cb151d99e4bd4af02089ca2700f366b54bfb6b05bd14a1e7bb3eb32c406dcb13",
+      "chapter": "c8",
+      "alt": "A torre de sinalização na floresta; cristais apagados; Darius acende a lanterna; Kael e Lyra observam o vale escuro."
+    },
+    {
+      "path": "assets/manga/prancha-042.jpg",
+      "mime": "image/jpeg",
+      "bytes": 520142,
+      "sha256": "47aaf82f9b50b6300e82fd25f072246d0c8063ae35a9ec50e5ad2e2390c70ff1",
+      "chapter": "c8",
+      "alt": "Kael tenta ativar o cristal. A ativação falha, Darius mantém a lanterna acesa e Lyra registra a tentativa."
+    },
+    {
+      "path": "assets/manga/prancha-043.jpg",
+      "mime": "image/jpeg",
+      "bytes": 604046,
+      "sha256": "0e04a72e7704b5614dbfb2486b72f7bbd43e3ac29aa86209050b61a66fa61917",
+      "chapter": "c8",
+      "alt": "Darius instala o quinto cristal; os cinco cristais brilham, a barreira volta e Lyra encontra a assinatura da floresta no mapa."
+    },
+    {
+      "path": "assets/manga/prancha-044.jpg",
+      "mime": "image/jpeg",
+      "bytes": 728595,
+      "sha256": "b8a225e97e37a8b733d1e57d20b9d86706be24b5ee8146a30df55be4eac18ca0",
+      "chapter": "c9",
+      "alt": "Kael, Lyra e Darius entram na masmorra, descobrem os nomes Luna, Mira e Theo na parede e um guardião de pedra desperta."
+    },
+    {
+      "path": "assets/manga/prancha-045.jpg",
+      "mime": "image/jpeg",
+      "bytes": 36190,
+      "sha256": "4152313750253ed3726a83300548f9a192c6176f5ca9bcd36c5042e469bfeef9",
+      "chapter": "c9",
+      "alt": "Guardião de pedra iluminado por cristais na masmorra."
+    },
+    {
+      "path": "assets/manga/prancha-046.jpg",
+      "mime": "image/jpeg",
+      "bytes": 24645,
+      "sha256": "a20aa5a2d86321a79d8ad10002be281baf5b3f0c67be442ccb4330e84ace398b",
+      "chapter": "c10",
+      "alt": "Retrato de uma figura encapuzada com olhos luminosos e fragmentos digitais."
+    },
+    {
+      "path": "assets/manga/prancha-047.jpg",
+      "mime": "image/jpeg",
+      "bytes": 677628,
+      "sha256": "0b54263d6d6c8080d28329412dde7779df7c88a418dadbf27825928724be925b",
+      "chapter": "c10",
+      "alt": "O portal abre, Darius reencontra Luna, Mira e Theo, e Null desaparece em fragmentos digitais."
+    },
+    {
+      "path": "assets/manga/prancha-048.jpg",
+      "mime": "image/jpeg",
+      "bytes": 392812,
+      "sha256": "8ca0fde8f0bf2e031cdf3bf78856850ae6f8e4caceb17f98a8222fc9762155c2",
+      "chapter": "c10",
+      "alt": "Ren tira o visor, observa o amanhecer e conversa com Lyra no computador. Ela oferece ajuda e ele decide tentar escrever o código sozinho."
+    }
+  ],
+  "notes": "48 fontes raster embutidas extraídas sem recompressão; 49 tags img no total, incluindo uma sem src inicial."
+}
