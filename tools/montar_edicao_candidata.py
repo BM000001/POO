@@ -35,7 +35,7 @@ PROLOGUE = [
     (113, "Ren levanta o visor no quarto", (.165, 0, .59, .239)),
     (16, "No mundo real, Ren reage à falta de um avatar", (0, 0, 1, .175)),
     (201, "Ren pede ajuda à sua IA habitual", (.654, .520, .346, .168)),
-    (16, "A cota de execução da IA chegou a 100%", (0, .366, 1, .229)),
+    (16, "Ren reage à resposta da IA habitual", (.779, .368, .221, .224)),
     (16, "Ren se pergunta se vai ficar sem jogar", (0, .790, .432, .210)),
     (167, "Ren põe o visor de novo", (.006, .359, .311, .115)),
     (189, "Ren volta a se conectar a Eldoria", (.51, .019, .166, .088)),
@@ -118,6 +118,56 @@ def before(target, nodes):
         target.addprevious(node)
 
 
+def display(label, lines):
+    panel = etree.Element("aside", {"class": "painel-eldoria", "aria-label": label})
+    etree.SubElement(panel, "strong").text = label
+    for line in lines:
+        etree.SubElement(panel, "code").text = line
+    return panel
+
+
+DISPLAY_CSS = """
+.painel-eldoria{margin:.8rem auto;max-width:48rem;padding:1rem;border:2px solid #9eb3bd;
+border-radius:.65rem;background:#101b22;color:#f5fafc;box-shadow:inset 0 0 0 3px #263742}
+.painel-eldoria strong,.painel-eldoria code{display:block}
+.painel-eldoria code{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:.45rem;
+font-size:clamp(.93rem,2.7vw,1.1rem);color:inherit}
+"""
+
+
+def quota_panel():
+    return display("IA habitual · Cota esgotada",
+                   ["Não consigo analisar nem corrigir os arquivos agora.",
+                    "A execução está indisponível até a cota renovar."])
+
+
+def traceback_panel():
+    return display("Terminal · Última linha do erro",
+                   ["AttributeError: 'Personagem' object has no attribute 'vida_maxima'"])
+
+
+def portal_panel():
+    return display("Portal · Verificação final",
+                   ["Luna — ativo", "Mira — ativo", "Theo — ativo",
+                    "3 registros esperados · 3 ativos · sem duplicatas",
+                    "Abertura autorizada"])
+
+
+def second_strike():
+    return historical(51, "Segundo golpe de Kael no javali", (0, .405, 1, .269))
+
+
+def guardian_fight():
+    source = ROOT / "edicao-candidata" / "guardiao.png"
+    return [
+        illustration(source, "Kael atinge o guardião ainda de pé", (0, 0, 1, .511)),
+        display("Guardião · Primeiro golpe", ["55 → 20 HP · espada: 1 uso"]),
+        illustration(source, "O segundo golpe desequilibra o guardião", (0, .521, 1, .479)),
+        display("Guardião · Segundo golpe", ["20 → 0 HP · espada: 0 usos"]),
+    ]
+
+
+
 def assemble():
     root = html.fromstring((ROOT / "index.html").read_bytes().decode("utf-8"))
     chapters = [root.get_element_by_id(f"c{i}") for i in range(11)]
@@ -131,7 +181,12 @@ def assemble():
             item.getparent().remove(item)
     for item in c0.findall("./figure"):
         c0.remove(item)
-    before(c0.find("./button"), [historical(*item) for item in PROLOGUE])
+    for item in PROLOGUE:
+        if item[1] == "Ren reage à resposta da IA habitual":
+            c0.find("./button").addprevious(quota_panel())
+        c0.find("./button").addprevious(historical(*item))
+    root.find(".//head").append(etree.Element("style"))
+    root.find(".//head/style[last()]").text = DISPLAY_CSS
 
     old = original(c1, 13)
     old.getparent().replace(old, historical(166, "Lyra mostra a classe e executa Personagem()"))
@@ -139,14 +194,11 @@ def assemble():
 
     rewrite(c2, "No portão, o guarda pede", "A pedra do portão não reconhece Kael. Ter um corpo ainda não basta para ser registrado.")
 
-    # O segundo golpe é o passo omitido entre 25 e o resultado incorreto -15.
-    console = html.fragment_fromstring(
-        '<pre aria-label="Segundo golpe no javali">&gt;&gt;&gt; kael.atacar(javali)\n'
-        '&gt;&gt;&gt; print(javali.vida)\n5</pre>'
-    )
-    original(c3, 25).addprevious(console)
+    before(original(c3, 25), [second_strike(), display("Javali · Segundo golpe", ["25 → 5 HP"])])
     retry = text_start(c3, "p", "Após corrigir o método")
-    retry.getparent().replace(retry, historical(51, "No reteste, o javali vai de 5 a 0 HP"))
+    before(retry, [historical(51, "Antes do reteste: 5 HP", (0, .065, 1, .325)),
+                   historical(51, "Após a correção: 0 HP", (0, .688, 1, .312))])
+    retry.getparent().remove(retry)
 
     for base_number, history_number, label in [
         (34, 78, "Kael equipa a espada por referência"),
@@ -172,6 +224,7 @@ def assemble():
     repeated = text_start(c6, "p", "— Nem precisei roubar")
     repeated.getparent().remove(repeated)
 
+    original(c7, 40).addnext(traceback_panel())
     title = text_start(c7, "h3", "Uma falha diferente")
     title.addnext(historical(95, "A poção restaura a vida e Darius encontra o mapa, antes de Null aparecer"))
     rewrite(c7, "Kael finalmente recupera", "Com a correção, a poção recupera 20 pontos e Kael chega a 100 HP. O mapa da mochila aponta para uma masmorra fora dos registros.")
@@ -186,6 +239,7 @@ def assemble():
 
     concept = original(c9, 45)
     concept.getparent().remove(concept)
+    before(text_start(c9, "p", "O guardião tem 55"), guardian_fight())
     rewrite(c9, "Kael recupera seus 25", "Kael usa outra poção, com capacidade de cura de 50. Como está com 75 HP, recupera apenas 25. A tentativa de reutilizar o mesmo frasco consumido gera ValueError, que Ren trata sem alterar a vida.")
     title = text_start(c9, "h3", "O nome escondido")
     title.addnext(historical(103, "O guardião cai, a passagem leva a uma cela vazia e uma voz questiona o grupo"))
@@ -202,6 +256,7 @@ def assemble():
     for start in ("— Você não tem autorização", "Lyra recebe uma notificação", "Ren olha para os registros", "— E se algum registro", "— A abertura deve falhar"):
         paragraph = text_start(c10, "p", start)
         paragraph.getparent().remove(paragraph)
+    original(c10, 47).addprevious(portal_panel())
     dawn = original(c10, 48)
     dawn.addprevious(historical(*EPILOGUE[0]))
     paragraph = text_start(c10, "p", "De volta ao quarto")
@@ -242,6 +297,21 @@ figure{margin:0 0 1rem}figure img{display:block;width:100%;height:auto}figcaptio
             left.append(illustration(ROOT / record["path"], record["alt"], caption=True))
         for number, label, crop in new:
             right.append(historical(number, f"{number:03} · {label}", crop, caption=True))
+    for title, earlier, current in [
+        ("Prólogo · limite da IA habitual", [historical(16, "Aviso anterior", (0,.366,1,.229))], [quota_panel(), historical(*PROLOGUE[13])]),
+        ("Capítulo 3 · segundo golpe", [display("Console anterior", ["kael.atacar(javali)", "5 HP"])], [second_strike(), display("Javali · Segundo golpe", ["25 → 5 HP"])]),
+        ("Capítulo 7 · traceback", [historical(94, "Terminal anterior")], [historical(94, "Terminal preservado"), traceback_panel()]),
+        ("Capítulo 9 · guardião", [display("Passagem anterior em prosa", ["O primeiro ataque retira 35, o segundo retira apenas os 20 restantes."])], guardian_fight()),
+        ("Capítulo 10 · validação", [historical(109, "Registros inicialmente inacessíveis")], [portal_panel(), historical(108, "A abertura e o resgate")]),
+    ]:
+        section = etree.SubElement(main, "section")
+        etree.SubElement(section, "h2").text = title
+        pair = etree.SubElement(section, "div", {"class": "pair"})
+        for label, nodes in (("Candidata anterior", earlier), ("Candidata revisada", current)):
+            column = etree.SubElement(pair, "div")
+            etree.SubElement(column, "h3").text = label
+            column.extend(nodes)
+    root.find(".//style").text += DISPLAY_CSS
     # Esta página usa ampliação nativa do navegador, sem os controles do leitor.
     for item in main.iter("img"):
         for attr in ("role", "tabindex", "aria-label"):

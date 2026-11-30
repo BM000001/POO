@@ -53,3 +53,7 @@ Priorizar o esforço de Kael, a escala do guardião e a leitura dos dois estados
 **Função.** Mostrar a passagem dos três registros bloqueados para três registros válidos, antes do reencontro. 109 mostra o estado anterior e 108 mostra a consequência. A prosa do leitor já descreve a verificação. Os painéis de 173, 187 e 197 mostram recuperação genérica ou regras diferentes.
 
 **Quadro, se decidido ilustrar a verificação.** Inserir entre 115 e 108. Repetir a moldura e os três retratos do painel de 109. Fazer o resultado distinguir claramente um teste que rejeita registro ausente de uma verificação final bem-sucedida dos registros existentes de Luna, Mira e Theo. Usar os nomes e a condição já presentes no leitor. A abertura continua em 108. Não acrescentar um confronto físico nem apresentar a restauração de Eldoria como total. A candidata retira a notificação de renovação atribuída à fada. Ela ainda oferece ajuda dentro de Eldoria. No epílogo, o diálogo de Ren é dirigido à IA habitual conforme a prosa candidata, sem mostrar a tela em que a arte antiga desenhava a fada.
+
+## Decisão de produção desta candidata
+
+O [relatório de conferência](relatorio-edicao-candidata.md) registra as alternativas comparadas. O aviso do prólogo, o traceback e a verificação do portal foram resolvidos com letreiramento. O golpe de 25 a 5 HP reaproveita a faixa de impacto de 051. Apenas o combate do guardião recebeu arte nova, com dois quadros baseados no despertar de 105 e na queda de 103. Os demais briefings ficam como referência editorial.
