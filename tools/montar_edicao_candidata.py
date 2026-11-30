@@ -172,13 +172,19 @@ def assemble():
     root = html.fromstring((ROOT / "index.html").read_bytes().decode("utf-8"))
     chapters = [root.get_element_by_id(f"c{i}") for i in range(11)]
     c0, c1, c2, c3, _, c5, c6, c7, c8, c9, c10 = chapters
-    root.find(".//title").text = "Eldoria — edição candidata"
-    root.find(".//header//h1").text = "Eldoria · edição candidata"
+    root.find(".//title").text = "Eldoria — primeira temporada · candidata final"
+    root.find(".//header//h1").text = "Eldoria · Primeira temporada"
     for index, chapter in enumerate(chapters):
         eyebrow = chapter.find("./div/span")
         eyebrow.text = "Prólogo" if index == 0 else f"Capítulo {index}"
-        for item in chapter.xpath('./details[@class="editorial"]'):
+        for item in chapter.xpath('.//details[contains(concat(" ", normalize-space(@class), " "), " editorial ")]'):
             item.getparent().remove(item)
+        for label in chapter.xpath('.//span[@class="eyebrow"]'):
+            text = label.text or ""
+            if "diagrama concluído; arte narrativa pendente" in text:
+                label.text = text.split(" · ", 1)[0]
+            elif "Roteiro — arte pendente" in text or "Continuação da cena em roteiro" in text:
+                label.getparent().remove(label)
     for item in c0.findall("./figure"):
         c0.remove(item)
     for item in PROLOGUE:
@@ -186,7 +192,10 @@ def assemble():
             c0.find("./button").addprevious(quota_panel())
         c0.find("./button").addprevious(historical(*item))
     root.find(".//head").append(etree.Element("style"))
-    root.find(".//head/style[last()]").text = DISPLAY_CSS
+    root.find(".//head/style[last()]").text = DISPLAY_CSS + """
+.models{grid-template-columns:repeat(2,minmax(0,1fr));overflow-wrap:anywhere}
+.game-map{width:100%;min-width:0}
+"""
 
     old = original(c1, 13)
     old.getparent().replace(old, historical(166, "Lyra mostra a classe e executa Personagem()"))
